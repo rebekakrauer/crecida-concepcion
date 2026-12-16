@@ -1,0 +1,12 @@
+# solo se versiona lo necesario para actualizar y publicar el informe
+datos/raw/*
+!datos/raw/dmh_estaciones.csv
+!datos/raw/dmh_aguas_arriba_largo.csv
+!datos/raw/cpc_acum_15nov_13dic.csv
+!datos/raw/lluvia_puntos_2026.csv
+!datos/raw/siaguapy_estaciones.json
+out/
+pronostico caudales/
+*.bak.csv
+__pycache__/
+informe-compuerta-1/
