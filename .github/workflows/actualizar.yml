@@ -2,7 +2,8 @@ name: Actualizar informe
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # todos los dias, 09:00 hora de Paraguay
+    - cron: "0 10 * * *"   # todos los dias, 07:00 hora de Paraguay
+    - cron: "0 13 * * *"   # respaldo: 10:00, por si la DMH aun no habia publicado el dato
   workflow_dispatch:        # tambien se puede lanzar a mano desde la pestaña Actions
 
 permissions:
