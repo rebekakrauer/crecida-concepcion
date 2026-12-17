@@ -86,8 +86,10 @@ def parana_textos(fp, revisado):
                         f"Humaitá, la estación del Paraguay más cercana a la unión, subió {f2(hum)} m desde el 15-nov, mientras Concepción, a unos 800 km aguas arriba, subió {f2(con)} m. Pilar y Alberdi subieron {f2(pil)} y {f2(alb)} m, en coincidencia con la onda que baja por el propio Paraguay.")
         O["par_34b_ini"] = "Para vigilar: por ahora el Paraná no muestra un repunte relevante en la confluencia."
     if revisado:
-        O["par_34b_fin"] = ("Pronóstico oficial: el boletín de caudales de la DMH del 16-dic (próxima actualización, el 23-dic) incluye solo estaciones del río Paraguay (no Ayolas) y, para Concepción y Vallemí, proyecta un caudal casi plano de unos 1.500 a 1.850 m³/s hasta mayo: no refleja la crecida que está ocurriendo. "
-                            "Para el Paraná, la corrida anterior (30-nov) proyectaba unos 31.000 m³/s en Ayolas a inicios de febrero de 2027, pero esa corrida ya había fallado en el tramo medio.")
+        O["par_34b_fin"] = ("Pronóstico oficial: el boletín de caudales de la DMH del 16-dic (próxima actualización, el 23-dic) tiene un archivo para el río Paraguay y otro para el Paraná. "
+                            "Para Concepción y Vallemí proyecta un caudal casi plano de unos 1.500 a 1.850 m³/s hasta mayo: no refleja la crecida que está ocurriendo. "
+                            "Para Ayolas, en el Paraná, proyecta unos 23.000 a 24.500 m³/s esta semana, una baja hasta unos 12.000 m³/s a fines de enero y un nuevo máximo de unos 30.500 m³/s hacia mediados de marzo de 2027. "
+                            "Es el mismo modelo que no reprodujo la crecida del Paraguay, así que sus cifras para el Paraná conviene tomarlas con cautela.")
     else:
         O["par_34b_fin"] = (f"Pronóstico oficial: el último boletín de caudales de la DMH es del {fp or '30 de noviembre de 2026'}. Esta página no lo interpreta sola: conviene revisar si incluye la subida actual.")
     return O

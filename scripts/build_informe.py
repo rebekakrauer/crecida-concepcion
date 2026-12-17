@@ -76,7 +76,6 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <li>La estimación a 7 y 14 días es un orden de magnitud: depende de los años elegidos, usa pocos años comparables y no incluye lluvia futura.</li>
 <li>La zona inundada sale de una sola imagen del 12-dic. Detecta agua abierta, tiene cobertura parcial en algunos tramos y el río siguió subiendo después.</li>
 <li>{D['dmh_prono_lim']} Además, faltan los datos de Vallemí del 22 al 25-nov.</li>
-<li>La prensa cita 7,88 m como máximo de 2019, pero la DMH registra 7,20 m (27-mar-2019). Se usó la serie de la DMH.</li>
 </ul>
 
 <h2 id="fuentes">6. Fuentes</h2>
