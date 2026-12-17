@@ -99,7 +99,7 @@ footer b{text-transform:uppercase;letter-spacing:.12em;font-size:15px;display:bl
 <p class="subtit">Análisis hidrológico al %%FECHA_LARGA%%</p>
 <p class="autores">Autores: <b>Ing. Rebeka Rojas</b> · <b>Ing. Victor Robles</b></p>
 <p class="lead">Qué pasó, de dónde viene el agua y hasta dónde puede subir, con datos públicos de la DMH, el MADES, NOAA y el satélite Sentinel-1. Cálculos propios: no es un informe oficial.</p>
-<p class="actualiz">Cifras, gráficos y mapa se actualizan automáticamente (último dato: %%FECHA_CORTA%%). Los párrafos de análisis fueron escritos el 16-dic-2026.</p>
+<p class="actualiz">Cifras, gráficos y mapa se actualizan automáticamente (último dato: %%FECHA_CORTA%%).</p>
 
 <div class="kpi">
 <div><b>%%NIVEL%%</b><span>%%NIVEL_TXT%%</span></div>
@@ -110,7 +110,7 @@ footer b{text-transform:uppercase;letter-spacing:.12em;font-size:15px;display:bl
 '''
 TAIL = r'''
 </main></div>
-<footer><div class="in"><div><b>Crecida del río Paraguay en Concepción</b>Autores: Ing. Rebeka Rojas e Ing. Victor Robles. Elaboración propia con datos públicos · Cifras al %%FECHA_CORTA%% · Los párrafos de análisis fueron escritos el 16-dic-2026. No es un informe oficial.</div><div><b>Fuentes</b>DMH-DINAC · MADES/SIAGUAPY · NOAA CPC · ERA5 · SGB/ANA · Sentinel-1 · OpenStreetMap</div></div></footer>
+<footer><div class="in"><div><b>Crecida del río Paraguay en Concepción</b>Autores: Ing. Rebeka Rojas e Ing. Victor Robles. Elaboración propia con datos públicos · Cifras al %%FECHA_CORTA%% · No es un informe oficial.</div><div><b>Fuentes</b>DMH-DINAC · MADES/SIAGUAPY · NOAA CPC · ERA5 · SGB/ANA · Sentinel-1 · OpenStreetMap</div></div></footer>
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll("#toc a"));var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
 var secs=[].slice.call(document.querySelectorAll("#resumen,main h2[id],#mapa"));

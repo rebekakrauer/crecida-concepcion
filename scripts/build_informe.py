@@ -47,11 +47,11 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <h3>3.1 Lluvia récord en la cuenca media</h3>
 {img("lluvia_cpc.png","")}
 <p>En Vallemí cayeron 853 mm (el máximo previo era 436 mm), en el Chaco 651 mm y en Concepción 541 mm; lo normal para esas 4 semanas es 145–184 mm. Solo Bahía Negra, el punto más al norte, no marcó récord (187 mm).</p>
-<p><b>Observación:</b> CPC interpola pocas estaciones en esta región y los datos de 2026 son de tiempo casi real, por lo que cuando CPC los revise, las cifras podrían variar. Faltan pluviómetros de la DMH para fijar la cifra.</p>
+<p><b>Observación:</b> CPC interpola pocas estaciones en esta región y los datos de 2026 son de tiempo casi real, por lo que cuando CPC los revise, las cifras podrían variar. Este análisis no incluye pluviómetros de la DMH, que permitirían fijar la cifra.</p>
 {img("lluvia_vs_nivel.png","")}
 <p>Las barras muestran la lluvia diaria promedio de seis puntos de la cuenca media (eje izquierdo) y las líneas, el nivel del río en cuatro estaciones (eje derecho). El río reacciona al temporal del 21 al 25 de noviembre y sigue subiendo con los episodios de lluvia de diciembre. En Vallemí faltan los datos del 22 al 25 de noviembre: ni la DMH ni SIAGUAPY los publicaron.</p>
 <h3>3.2 Dónde se suma el agua</h3>
-<p>Desde el 15-nov el nivel subió +1,7 m en Bahía Negra, +3,6 m en Fuerte Olimpo, +5,0 m en Vallemí y +6,5 m en Concepción. Si el agua viniera del Pantanal, la onda de crecida sería más alta en las estaciones cercanas a él (Bahía Negra) y se iría atenuando río abajo. Aquí ocurre lo contrario: la subida crece hacia el sur, lo que indica que el agua se suma a lo largo del tramo medio, por afluentes y escorrentía local. La mitad de la subida se completó el 25–28 nov en Vallemí/Concepción y el 3-dic en Asunción y Villeta, unos 6 días después. Según la DMH, Itá Enramada y Puerto Antequera alcanzaron su máximo registrado (series cortas).</p>
+<p>{D['par_nivel32']} Si el agua viniera del Pantanal, la onda de crecida sería más alta en las estaciones cercanas a él (Bahía Negra) y se iría atenuando río abajo. Aquí ocurre lo contrario: la subida crece hacia el sur, lo que indica que el agua se suma a lo largo del tramo medio, por afluentes y escorrentía local. La mitad de la subida se completó el 25–28 nov en Vallemí/Concepción y el 3-dic en Asunción y Villeta, unos 6 días después. Según la DMH, Itá Enramada y Puerto Antequera alcanzaron su máximo registrado (series cortas).</p>
 {img("estaciones.png","")}
 <p>El gráfico muestra cuánto cambió el nivel de cada estación respecto al promedio del 1 al 10 de noviembre: a la izquierda, el río Paraguay (Concepción destacada) y a la derecha, el río Paraná, para compararlos. Todas las estaciones del Paraguay suben desde fines de noviembre. {D['par_32']}</p>
 <h3>3.3 Pantanal (Brasil)</h3>
@@ -72,7 +72,7 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <ul>
 <li>Es un análisis propio con datos públicos de la DMH, el MADES, NOAA y el satélite Sentinel-1, no un informe oficial.</li>
 <li>El origen del agua (lluvia en la cuenca media) se dedujo comparando estaciones y lluvia. No hay datos de caudal de los afluentes (Apa, Aquidabán, Ypané) para confirmarlo.</li>
-<li>La lluvia sale de un análisis con pocos pluviómetros en esta región. Faltan los pluviómetros de la DMH para fijar las cifras exactas.</li>
+<li>La lluvia sale de un análisis con pocos pluviómetros en esta región. No se usaron pluviómetros de la DMH, que permitirían fijar las cifras exactas.</li>
 <li>La estimación a 7 y 14 días es un orden de magnitud: depende de los años elegidos, usa pocos años comparables y no incluye lluvia futura.</li>
 <li>La zona inundada sale de una sola imagen del 12-dic. Detecta agua abierta, tiene cobertura parcial en algunos tramos y el río siguió subiendo después.</li>
 <li>{D['dmh_prono_lim']} Además, faltan los datos de Vallemí del 22 al 25-nov.</li>

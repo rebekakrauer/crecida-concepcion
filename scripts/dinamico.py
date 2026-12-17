@@ -60,8 +60,9 @@ def parana_textos(fp, revisado):
     def alza(c):
         s_ = ser(c); return float(s_.iloc[-1]) - float(s_[:f0].iloc[-1])
     hum, con, pil, alb = alza("humaita"), alza("concepcion"), alza("pilar"), alza("alberdi")
+    bn, fo, va = alza("bahia_negra"), alza("fuerte_olimpo"), alza("vallemi")
     tapon = ('un Paraná muy alto actúa como un "tapón": frena la salida del río Paraguay y hace subir su nivel hacia atrás, sobre todo en el sur')
-    O = {}
+    O = {"par_nivel32": f"Desde el 15-nov el nivel subió +{f2(bn, 1)} m en Bahía Negra, +{f2(fo, 1)} m en Fuerte Olimpo, +{f2(va, 1)} m en Vallemí y +{f2(con, 1)} m en Concepción."}
     if alerta:
         O["par_titulo"] = "3.4 El Paraná: todavía no explica la subida, pero ya es un factor a vigilar"
         O["par_resumen"] = (f"El Paraná todavía no explica esta subida, pero ya es un factor a vigilar. {tapon[0].upper() + tapon[1:]}. "
@@ -71,7 +72,7 @@ def parana_textos(fp, revisado):
         O["par_34a"] = (f"Un río grande como el Paraná puede actuar como un \"tapón\" para el Paraguay (en hidráulica se llama remanso): si el Paraná está muy alto en la confluencia (cerca de Paso de Patria), el Paraguay desagua más lento y su nivel sube hacia atrás, sobre todo en el tramo sur. "
                         f"La crecida de Concepción, que está a unos 800 km aguas arriba, empezó el 22-nov, cuando el Paraná estaba bajando: en la confluencia pasó de {f2(ppo)} m el {ppo_f} a {f2(float(mn))} m el {mn_f}. Por eso no explica esta subida. "
                         f"Pero desde entonces repuntó {f2(sube_min)} m y hoy está en {f2(ppu)} m, {pp_txt}. "
-                        f"Humaitá, la estación del Paraguay más cercana a la unión, subió {f2(hum)} m desde el 15-nov, mientras Concepción subió {f2(con)} m. Pilar y Alberdi subieron {f2(pil)} y {f2(alb)} m. "
+                        f"Humaitá, la estación del Paraguay más cercana a la unión, subió {f2(hum, 1)} m desde el 15-nov, mientras Concepción subió {f2(con, 1)} m. Pilar y Alberdi subieron {f2(pil, 1)} y {f2(alb, 1)} m. "
                         f"Esas subidas coinciden con la onda que baja por el propio Paraguay y, en los últimos días, con el repunte del Paraná; con estos datos no se puede separar cuánto aporta cada uno.")
         O["par_34b_ini"] = (f"Para vigilar: en los últimos 3 días Paso de Patria subió {f2(d3pp)} m y Ayolas {f2(d3ay)} m. "
                             f"Si esa subida continúa, el Paraná sí podría frenar el desagüe del tramo bajo del Paraguay.")
@@ -83,7 +84,7 @@ def parana_textos(fp, revisado):
                        f"Un Paraná muy alto actuaría como un \"tapón\": frenaría la salida del río Paraguay y haría subir su nivel hacia atrás, sobre todo en el sur.")
         O["par_34a"] = (f"Un río grande como el Paraná puede actuar como un \"tapón\" para el Paraguay (en hidráulica se llama remanso): si el Paraná está muy alto en la confluencia (cerca de Paso de Patria), el Paraguay desagua más lento y su nivel sube hacia atrás, sobre todo en el tramo sur. "
                         f"Hasta ahora no es el caso: en la confluencia el Paraná está en {f2(ppu)} m, {pp_txt}. Por eso no está agregando un efecto tapón relevante a la zona sur del río Paraguay. "
-                        f"Humaitá, la estación del Paraguay más cercana a la unión, subió {f2(hum)} m desde el 15-nov, mientras Concepción, a unos 800 km aguas arriba, subió {f2(con)} m. Pilar y Alberdi subieron {f2(pil)} y {f2(alb)} m, en coincidencia con la onda que baja por el propio Paraguay.")
+                        f"Humaitá, la estación del Paraguay más cercana a la unión, subió {f2(hum, 1)} m desde el 15-nov, mientras Concepción, a unos 800 km aguas arriba, subió {f2(con, 1)} m. Pilar y Alberdi subieron {f2(pil, 1)} y {f2(alb, 1)} m, en coincidencia con la onda que baja por el propio Paraguay.")
         O["par_34b_ini"] = "Para vigilar: por ahora el Paraná no muestra un repunte relevante en la confluencia."
     if revisado:
         O["par_34b_fin"] = ("Pronóstico oficial: el boletín de caudales de la DMH del 16-dic (próxima actualización, el 23-dic) tiene un archivo para el río Paraguay y otro para el Paraná. "
@@ -91,7 +92,7 @@ def parana_textos(fp, revisado):
                             "Para Ayolas, en el Paraná, proyecta unos 23.000 a 24.500 m³/s esta semana, una baja hasta unos 12.000 m³/s a fines de enero y un nuevo máximo de unos 30.500 m³/s hacia mediados de marzo de 2027. "
                             "Es el mismo modelo que no reprodujo la crecida del Paraguay, así que sus cifras para el Paraná conviene tomarlas con cautela.")
     else:
-        O["par_34b_fin"] = (f"Pronóstico oficial: el último boletín de caudales de la DMH es del {fp or '30 de noviembre de 2026'}. Esta página no lo interpreta sola: conviene revisar si incluye la subida actual.")
+        O["par_34b_fin"] = (f"Pronóstico oficial: el último boletín de caudales de la DMH es del {fp or '30 de noviembre de 2026'}.")
     return O
 
 def subida_textos(n, cruces):
@@ -223,7 +224,7 @@ def calc():
         D["dmh_prono_lim"] = "El último pronóstico oficial de la DMH es del 16 de diciembre de 2026 y no refleja la crecida."
         D["dmh_corrida"] = "16-dic"
     else:
-        D["dmh_prono"] = f"El último pronóstico oficial de la DMH es del {fp}; conviene revisar si incluye esta subida."
+        D["dmh_prono"] = f"El último pronóstico oficial de la DMH es del {fp}."
         D["dmh_prono_obs"] = f"el último boletín de la DMH es del {fp}"
         D["dmh_prono_lim"] = f"El último pronóstico oficial de la DMH es del {fp}."
         m_ = re.match(r"(\d{1,2}) de (\w+) de \d{4}", fp)

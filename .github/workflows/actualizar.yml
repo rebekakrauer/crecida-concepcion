@@ -35,5 +35,6 @@ jobs:
             echo "Sin cambios."
           else
             git commit -m "Actualización automática de datos e informe"
+            git pull --rebase   # por si alguien subió cambios mientras corría la actualización
             git push
           fi
