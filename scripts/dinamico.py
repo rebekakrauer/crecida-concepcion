@@ -92,6 +92,42 @@ def parana_textos(fp, revisado):
         O["par_34b_fin"] = (f"Pronóstico oficial: el último boletín de caudales de la DMH es del {fp or '30 de noviembre de 2026'}. Esta página no lo interpreta sola: conviene revisar si incluye la subida actual.")
     return O
 
+def subida_textos(n, cruces):
+    """Parrafos de la seccion 2 que dependen del ultimo dato (ritmo reciente, records de subida, comparacion con la misma fecha)."""
+    last = n.index[-1]; cur = float(n.iloc[-1])
+    ini = pd.Timestamp("2026-11-15")           # inicio de la crecida actual: lo anterior es "historia previa"
+    # --- ritmo reciente (parrafo 1)
+    rec = n["2026-12-12":]
+    dif = rec.diff().dropna()
+    ult = n[last - pd.Timedelta(days=2):]  # ultimos 3 dias
+    items = [f"{f2(v)} m el {fcorta(d)}" for d, v in ult.items()]
+    cola = "" if last <= pd.Timestamp("2026-12-12") else f", y en los últimos días {lista(items)}"
+    rit = f", de {f2(dif.min())} a {f2(dif.max())} m por día" if len(dif) else ""
+    des = [d for t, nom, d in cruces if t == 8]
+    cola_des = f" El {fcorta(des[0])} pasó el umbral de Desastre (8 m)." if des else ""
+    O = {"sub_p1_fin": f"Con las lluvias de la semana siguiente volvió a tomar ritmo{rit}, hasta llegar a 7,42 m el 12-dic{cola}.{cola_des}"}
+    # --- records de subida (parrafo 2)
+    r30 = (n - n.shift(30, freq="D").reindex(n.index)).dropna()
+    r14 = (n - n.shift(14, freq="D").reindex(n.index)).dropna()
+    def previo(r):
+        x = r[:ini]; return float(x.max()), x.idxmax()
+    v30, d30 = previo(r30); v14, d14 = previo(r14)
+    a30 = float(r30.iloc[-1])
+    a14 = r14[ini:]; m14, dm14 = float(a14.max()), a14.idxmax()
+    frase30 = f"En los 30 días hasta el {fcorta(last)} el nivel aumentó {f2(a30, 1)} m, " + (f"mientras que el mayor aumento en 30 días registrado antes era de {f2(v30, 1)} m ({MESES[d30.month-1]} de {d30.year})." if a30 > v30 else f"frente a un máximo previo de {f2(v30, 1)} m ({MESES[d30.month-1]} de {d30.year}).")
+    frase14 = (f" En 14 días llegó a subir {f2(m14, 1)} m (el {fcorta(dm14)}), " + (f"por encima del récord anterior de {f2(v14, 1)} m, de {MESES[d14.month-1]} de {d14.year}." if m14 > v14 else f"frente al récord anterior de {f2(v14, 1)} m, de {MESES[d14.month-1]} de {d14.year}."))
+    mismo = n[(n.index.month == last.month) & (n.index.day == last.day) & (n.index.year < last.year)]
+    mv, my = float(mismo.max()), mismo.idxmax().year
+    dd = cur - mv
+    fecha_txt = f"{last.day} de {MESES[last.month-1]}"
+    if last.month in (11, 12, 1):
+        frase_t = (f" Además es una crecida fuera de temporada: para un {fecha_txt}, el valor más alto de toda la serie era {f2(mv)} m ({my}), y hoy hay {f2(abs(dd), 1)} m {'más' if dd >= 0 else 'menos'}.")
+    else:
+        frase_t = f" Para un {fecha_txt}, el valor más alto de toda la serie antes de este año era {f2(mv)} m ({my}), y hoy hay {f2(abs(dd), 1)} m {'más' if dd >= 0 else 'menos'}."
+    O["sub_p2_a"] = frase30 + frase14
+    O["sub_p2_b"] = frase_t
+    return O
+
 def calc():
     n = pd.read_csv("datos/concepcion_diario.csv", index_col=0, parse_dates=True).nivel_m.dropna()
     last = n.index[-1]; cur = float(n.iloc[-1]); y = last.year
@@ -190,6 +226,7 @@ def calc():
         D["dmh_prono_lim"] = f"El último pronóstico oficial de la DMH es del {fp}."
         m_ = re.match(r"(\d{1,2}) de (\w+) de \d{4}", fp)
         D["dmh_corrida"] = f"{int(m_.group(1))}-{AB[MESES.index(m_.group(2))]}" if m_ and m_.group(2) in MESES else fp
+    D.update(subida_textos(n, cruces))
     # ---- Parana: cifras y textos que cambian con los datos ----
     D.update(parana_textos(fp, fp == REV))
     return D
