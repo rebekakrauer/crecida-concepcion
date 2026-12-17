@@ -23,7 +23,7 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <li>El río estaba en ~1,7 m el 15 de noviembre. La subida arrancó el 22-nov, justo después de un temporal (21–25 nov) sobre las cuencas del Apa, Aquidabán, Ypané y el Chaco.</li>
 <li>Con datos basados en pluviómetros (NOAA CPC) la lluvia del 15-nov al 13-dic fue <b>récord de 36 años en 7 de 8 puntos</b>.</li>
 <li>No viene de una onda del Pantanal alto. El agua se suma a lo largo del tramo medio. El tramo bajo del Pantanal (Porto Murtinho) está sobre lo normal, pero Ladário sube poco.</li>
-<li>El Paraná no está influyendo en esta subida. Un Paraná muy alto actúa como un "tapón": frena la salida del río Paraguay y hace subir su nivel hacia atrás, sobre todo en el sur. Hasta ahora ocurre lo contrario: en la confluencia el Paraná está 0,75 m por debajo de su máximo de octubre (7,85 m a 7,10 m), así que no hay efecto tapón relevante sobre la zona sur del río Paraguay. Conviene vigilarlo, porque en los últimos dos días empezó a subir.</li>
+<li>{D['par_resumen']}</li>
 <li>{D['dmh_prono']}</li>
 <li>{D['datos_est']}</li>
 </ul></div>
@@ -53,13 +53,13 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <h3>3.2 Dónde se suma el agua</h3>
 <p>Desde el 15-nov el nivel subió +1,7 m en Bahía Negra, +3,6 m en Fuerte Olimpo, +5,0 m en Vallemí y +6,5 m en Concepción. Si el agua viniera del Pantanal, la onda de crecida sería más alta en las estaciones cercanas a él (Bahía Negra) y se iría atenuando río abajo. Aquí ocurre lo contrario: la subida crece hacia el sur, lo que indica que el agua se suma a lo largo del tramo medio, por afluentes y escorrentía local. La mitad de la subida se completó el 25–28 nov en Vallemí/Concepción y el 3-dic en Asunción y Villeta, unos 6 días después. Según la DMH, Itá Enramada y Puerto Antequera alcanzaron su máximo registrado (series cortas).</p>
 {img("estaciones.png","")}
-<p>El gráfico muestra cuánto cambió el nivel de cada estación respecto al promedio del 1 al 10 de noviembre: a la izquierda, el río Paraguay (Concepción destacada) y a la derecha, el río Paraná, para mostrar que no influye. Todas las estaciones del Paraguay suben desde fines de noviembre. El Paraná, en cambio, no muestra una subida parecida, por lo que no está influyendo en esta crecida. Un Paraná muy alto actuaría como un "tapón": frenaría la salida del río Paraguay y haría subir su nivel hacia atrás, sobre todo en el sur. Hasta ahora ocurre lo contrario, porque en la confluencia (Paso de Patria) el Paraná está 0,75 m por debajo de su máximo de octubre. Aguas arriba, Ayolas repunta al final y ya está casi en su máximo de octubre (12 cm por debajo).</p>
+<p>El gráfico muestra cuánto cambió el nivel de cada estación respecto al promedio del 1 al 10 de noviembre: a la izquierda, el río Paraguay (Concepción destacada) y a la derecha, el río Paraná, para compararlos. Todas las estaciones del Paraguay suben desde fines de noviembre. {D['par_32']}</p>
 <h3>3.3 Pantanal (Brasil)</h3>
 <p>Según el boletín del SGB de Brasil del 9-dic, el Pantanal alto está normal: Barra do Bugres y Cáceres están dentro de su rango normal y Ladário marca 136 cm, cuando lo normal va de 46 a 234 cm. Más al sur el panorama cambia: Porto Murtinho está <b>sobre lo normal, con una subida de 140 cm en 14 días</b>, y los afluentes Miranda y Aquidauana también. Esto coincide con una lluvia de mayo a noviembre 47 % superior al promedio en esa cuenca. La tabla de la DMH muestra la misma diferencia: Ladário marcaba 1,52 m el 14-dic (apenas +16 cm desde el 9-dic) y Porto Murtinho 6,45 m.</p>
 <p><b>Conclusión:</b> el Pantanal alto no está enviando una gran onda de crecida. Lo que sube es el tramo bajo y sus afluentes, es decir, un efecto de la lluvia en la región y no del Pantanal alto.</p>
-<h3>3.4 El Paraná no está influyendo en esta subida</h3>
-<p>Un río grande como el Paraná puede actuar como un "tapón" para el Paraguay (en hidráulica se llama remanso): si el Paraná está muy alto en la confluencia (cerca de Paso de Patria), el Paraguay desagua más lento y su nivel sube hacia atrás, sobre todo en el tramo sur. Hasta ahora no es el caso: en la confluencia el Paraná está <b>0,75 m por debajo</b> de su máximo de octubre (7,85 m el 23-oct a 7,10 m el 16-dic) y durante la crecida (15-nov a 16-dic) subió solo 0,3 m. Por eso no está agregando un efecto tapón relevante a la zona sur del río Paraguay. Humaitá, la estación del Paraguay más cercana a la unión, subió solo 0,8 m desde el 15-nov, mientras Concepción, a unos 800 km aguas arriba, subió 6,5 m. Pilar y Alberdi sí subieron (1,5 y 2,7 m), en coincidencia con la onda que baja por el propio Paraguay.</p>
-<p>Para vigilar: en los últimos dos días el Paraná empezó a subir. Paso de Patria subió 0,6 m (0,4 m el 15-dic y 0,2 m el 16-dic) y, aguas arriba, Ayolas subió 0,4 m solo el 16-dic y ya está a 12 cm de su máximo de octubre. Si esa subida continúa, el Paraná sí podría frenar el desagüe del tramo bajo del Paraguay. El modelo de la DMH proyecta unos 31.000 m³/s en Ayolas a inicios de febrero de 2027 (corrida del 30-nov, que ya falló en el tramo medio).</p>
+<h3>{D['par_titulo']}</h3>
+<p>{D['par_34a']}</p>
+<p>{D['par_34b_ini']} {D['par_34b_fin']}</p>
 
 {MAP}
 <h2 id="estimacion">4. ¿Hasta dónde podría subir en los próximos días? (estimación estadística)</h2>
@@ -82,7 +82,7 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <h2 id="fuentes">6. Fuentes</h2>
 <ul>
 <li>MADES, <a href="https://siaguapy.mades.gov.py/historico-datos/8/concepcion">SIAGUAPY, histórico de nivel en Concepción</a> (umbrales de alerta; su serie 2021–2026 es idéntica a la de la DMH en los 1.827 días comparados, porque ambas vienen de la misma fuente: Armada/ANNP/DMH-DINAC)</li>
-<li>DMH, nivel de río: <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">estaciones convencionales</a> · <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086134">serie de Concepción</a> · <a href="https://www.meteorologia.gov.py/pronostico-de-caudales/">pronóstico de caudales (corrida del 30-nov)</a></li>
+<li>DMH, nivel de río: <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">estaciones convencionales</a> · <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086134">serie de Concepción</a> · <a href="https://www.meteorologia.gov.py/pronostico-de-caudales/">pronóstico de caudales (corrida del {D['dmh_corrida']})</a></li>
 <li>SGB Brasil: <a href="https://sace.sgb.gov.br/boletins.php?idbacia=2">boletines del río Paraguay (Pantanal)</a> · ANA: telemetría de Ladário (código 66070004)</li>
 <li>NOAA CPC: análisis global de precipitación basado en pluviómetros · ERA5 vía Open-Meteo · <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt">índice ONI</a></li>
 <li>Sentinel-1 (ESA/Copernicus) vía Microsoft Planetary Computer · edificios de OpenStreetMap</li></ul>
