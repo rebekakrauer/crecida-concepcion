@@ -111,9 +111,11 @@ def make(theme):
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = a2.get_legend_handles_labels()
     h2.append(Line2D([0], [0], color=P["mut"], lw=2, ls=(0, (3, 3)))); l2.append("Días sin dato (línea punteada que une los extremos)")
     ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8)
-    tk = pd.date_range("2026-11-10", "2026-12-15", freq="5D"); ax.set_xticks(tk); ax.set_xticklabels([t.strftime("%d-%b") for t in tk]); ax.set_xlim(pd.Timestamp("2026-11-09"), pd.Timestamp("2026-12-17")); ax.grid(alpha=.5)
+    fin = max(D.index.max(), R.index.max())  # el eje X sigue al ultimo dato disponible (nivel o lluvia)
+    tk = pd.date_range("2026-11-10", fin, freq="5D"); ax.set_xticks(tk); ax.set_xticklabels([t.strftime("%d-%b") for t in tk]); ax.set_xlim(pd.Timestamp("2026-11-09"), fin + pd.Timedelta(days=1.5)); ax.grid(alpha=.5)
     ax.set_title("Variación del nivel del río en 4 estaciones en relación a la lluvia media diaria")
-    src(fig, "Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta 13-dic); niveles, DMH-DINAC Paraguay. Elaboración propia.")
+    ult_ll = R.dropna(how="all").index[-1]; ult_ll = f"{ult_ll.day}-" + ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][ult_ll.month - 1]
+    src(fig, f"Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta {ult_ll}); niveles, DMH-DINAC Paraguay. Elaboración propia.")
     save(fig, theme, "lluvia_vs_nivel.png")
 
     # 5) Estaciones
