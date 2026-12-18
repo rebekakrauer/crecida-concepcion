@@ -2,8 +2,12 @@ name: Actualizar informe
 
 on:
   schedule:
-    - cron: "0 10 * * *"   # todos los dias, 07:00 hora de Paraguay
-    - cron: "0 13 * * *"   # respaldo: 10:00, por si la DMH aun no habia publicado el dato
+    # GitHub retrasa las horas redondas (a veces horas); por eso hay varias ejecuciones a horas "raras".
+    # Si no hay datos nuevos, no se guarda nada ("Sin cambios"). Hora de Paraguay = UTC-3.
+    - cron: "7 10 * * *"    # 07:07
+    - cron: "43 11 * * *"   # 08:43 (respaldo)
+    - cron: "23 13 * * *"   # 10:23 (respaldo, por si la DMH aun no habia publicado el dato)
+    - cron: "41 16 * * *"   # 13:41 (respaldo)
   workflow_dispatch:        # tambien se puede lanzar a mano desde la pestaña Actions
 
 permissions:
