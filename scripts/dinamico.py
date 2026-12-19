@@ -31,6 +31,28 @@ def fecha_pronostico_dmh():
     except Exception:
         return None
 
+def lluvia_textos():
+    """Textos de lluvia (CPC) calculados con el acumulado desde el 15-nov hasta el ultimo dia disponible."""
+    c = pd.read_csv("datos/raw/cpc_acum.csv"); c = c[c.ndias > 0]
+    v = json.load(open("datos/raw/cpc_ventana.json", encoding="utf8"))
+    ult = c.anio.max()
+    act = c[c.anio == ult].set_index("punto").mm.sort_values(ascending=False)
+    prev = c[c.anio < ult].groupby("punto").mm
+    pmax, pmed = prev.max(), prev.median()
+    nom = {"vallemi": "Vallemí", "rio_negro_chaco": "el Chaco", "concepcion": "Concepción", "rio_aquidaban": "el Aquidabán", "rio_ypane": "el Ypané",
+           "fuerte_olimpo": "Fuerte Olimpo", "rio_apa_bella_vista": "el Apa", "bahia_negra": "Bahía Negra"}
+    rec = [k for k in act.index if act[k] > pmax[k]]; no_rec = [k for k in act.index if k not in rec]
+    t = list(act.index[:3]); n_anios = c.anio.nunique()
+    f1 = f"En {nom[t[0]]} cayeron {round(act[t[0]])} mm" + (f" (el máximo previo era {round(pmax[t[0]])} mm)" if t[0] in rec else "")
+    f1 += f", en {nom[t[1]]} {round(act[t[1]])} mm y en {nom[t[2]]} {round(act[t[2]])} mm; lo normal para ese período es {round(pmed.min())}–{round(pmed.max())} mm."
+    if not no_rec: f2_ = " En todos los puntos fue récord."
+    elif len(no_rec) == 1:
+        k = no_rec[0]; f2_ = f" Solo {nom[k]}{', el punto más al norte,' if k == 'bahia_negra' else ''} no marcó récord ({round(act[k])} mm)."
+    else: f2_ = " No marcaron récord " + lista([nom[k] for k in no_rec]) + "."
+    return dict(lluvia_vent=v["texto"], lluvia_fin=v["fin_corto"], lluvia_n=str(len(rec)), lluvia_anios=str(n_anios),
+                lluvia_bullet=f"Con datos basados en pluviómetros (NOAA CPC) la lluvia del {v['texto']} fue <b>récord de {n_anios} años en {len(rec)} de {len(act)} puntos</b>.",
+                lluvia_31=f1 + f2_)
+
 def _cmp(x, ref, f_ref):
     """Frase para comparar el nivel x con su maximo de octubre ref."""
     d = ref - x
@@ -218,6 +240,7 @@ def calc():
     estado_cur = ("ya por encima del umbral de Desastre (8 m)" if cur >= 8 else "por encima del umbral Crítico (7 m)" if cur >= 7 else "por encima del umbral de Alerta (6 m)" if cur >= 6 else "por debajo del umbral de Alerta (6 m)")
     D["interp_hoy"] = f"Hoy el río está en {f2(cur)} m, {estado_cur}." + (" Es además el nivel más alto de toda la serie." if historico else "")
     D["n_anios_est"] = str(len(h7["anios"]))
+    D.update(lluvia_textos())
     v = E["vallemi"]; vm = h7["v_max"]
     D["obs_vallemi"] = (f"Vallemí hoy ({f2(v)} m) supera el máximo de esos años ({f2(vm, 1)} m), así que el método extrapola" if v > vm else f"Vallemí hoy ({f2(v)} m) está dentro del rango de esos años (máximo {f2(vm, 1)} m)")
     fp = fecha_pronostico_dmh()

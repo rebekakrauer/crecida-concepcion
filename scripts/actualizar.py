@@ -2,7 +2,7 @@
 import shutil, subprocess, sys, time, pathlib
 
 PY = sys.executable
-def paso(nombre, script, intentos=1, espera=180):
+def paso(nombre, script, intentos=1, espera=180, obligatorio=True):
     """Ejecuta un paso. Los que dependen de servidores externos (DMH, SIAGUAPY) se reintentan si fallan:
     hasta `intentos` veces, con `espera` segundos entre cada una (un corte corto del servidor no deja el informe sin actualizar)."""
     for i in range(1, intentos + 1):
@@ -18,11 +18,14 @@ def paso(nombre, script, intentos=1, espera=180):
         if i < intentos:
             print(f"{motivo} Se reintenta en {espera // 60} minutos.", flush=True)
             time.sleep(espera)
+        elif not obligatorio:
+            print(f"{motivo} Se sigue con los datos de lluvia anteriores.", flush=True); return
         else:
             raise SystemExit(f"{motivo} No se publicó nada nuevo." + (f" (tras {intentos} intentos)" if intentos > 1 else ""))
 
 paso("Niveles de la DMH", "scripts/actualizar_datos.py", intentos=3, espera=180)
 paso("Estaciones y umbrales (SIAGUAPY)", "scripts/siaguapy_estaciones.py", intentos=3, espera=120)
+paso("Lluvia (NOAA CPC y ERA5)", "scripts/actualizar_lluvia.py", intentos=3, espera=120, obligatorio=False)
 paso("Gráficos", "scripts/figuras.py")
 paso("Mapa", "scripts/build_mapa.py")
 paso("Informe", "scripts/build_informe.py")

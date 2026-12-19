@@ -18,10 +18,10 @@ def kpis():
     # subida en 30 dias vs record previo
     d30 = n.diff(30); cur = float(d30.iloc[-1]); prev = float(d30[d30.index.year < y].max())
     rapida = cur > prev
-    # lluvia 15-nov a 13-dic frente al promedio 1991-2025 (CPC, 8 puntos)
-    c = pd.read_csv("datos/raw/cpc_acum_15nov_13dic.csv"); c = c[c.ndias > 0]
-    act = c[c.anio == 2026].set_index("punto").mm_15nov_13dic
-    prom = c[c.anio < 2026].groupby("punto").mm_15nov_13dic.mean()
+    # lluvia acumulada desde el 15-nov hasta el ultimo dia de CPC, frente al promedio 1991-2025 (8 puntos)
+    c = pd.read_csv("datos/raw/cpc_acum.csv"); c = c[c.ndias > 0]
+    act = c[c.anio == c.anio.max()].set_index("punto").mm
+    prom = c[c.anio < c.anio.max()].groupby("punto").mm.mean()
     ratio = float(act.sum() / prom.reindex(act.index).sum())
     return dict(nivel=fmt(hoy) + " m", nivel_txt=etiqueta_nivel, rank=f"{ORD.get(rank, str(rank)+'.º')} lugar",
                 sube=("+" if cur >= 0 else "−") + fmt(abs(cur), 1) + " m", sube_txt="en 30 días: la subida más rápida del registro" if rapida else f"en 30 días (el récord previo fue {fmt(prev,1)} m)",

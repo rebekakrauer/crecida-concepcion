@@ -1,6 +1,6 @@
 """Figuras del informe en dos temas (oscuro y claro).  Uso: python figuras.py  -> out/fig/{dark,light}/*.png"""
 import warnings; warnings.filterwarnings("ignore")
-import io, pathlib
+import io, json, pathlib
 import pandas as pd, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib.dates as mdates
@@ -80,17 +80,18 @@ def make(theme):
     save(fig, theme, "maximos_anuales.png")
 
     # 3) Lluvia CPC
-    d = pd.read_csv("datos/raw/cpc_acum_15nov_13dic.csv"); d = d[d.ndias > 0]
+    d = pd.read_csv("datos/raw/cpc_acum.csv"); d = d[d.ndias > 0]
+    VENT = json.load(open("datos/raw/cpc_ventana.json", encoding="utf8"))["texto"]     # p. ej. "15-nov al 17-dic"
     names = {"vallemi": "Vallemí", "rio_negro_chaco": "Chaco (río Negro)", "concepcion": "Concepción", "rio_aquidaban": "Aquidabán", "rio_ypane": "Ypané", "fuerte_olimpo": "Fuerte Olimpo", "rio_apa_bella_vista": "Apa", "bahia_negra": "Bahía Negra"}
     order = list(names); x = np.arange(len(order))
-    med = [d[(d.punto == k) & (d.anio < 2026)].mm_15nov_13dic.median() for k in order]
-    mx = [d[(d.punto == k) & (d.anio < 2026)].mm_15nov_13dic.max() for k in order]
-    v26 = [d[(d.punto == k) & (d.anio == 2026)].mm_15nov_13dic.iloc[0] for k in order]
+    med = [d[(d.punto == k) & (d.anio < 2026)].mm.median() for k in order]
+    mx = [d[(d.punto == k) & (d.anio < 2026)].mm.max() for k in order]
+    v26 = [d[(d.punto == k) & (d.anio == 2026)].mm.iloc[0] for k in order]
     fig, ax = plt.subplots(figsize=(10, 4.8))
     ax.bar(x - .27, med, .27, label="Lluvia media (mediana 1991-2025)", color=P["med"]); ax.bar(x, mx, .27, label="Lluvia máxima (1991-2025)", color=P["mx"]); ax.bar(x + .27, v26, .27, label="Lluvia actual (2026)", color=P["acc"])
     ax.set_xticks(x); ax.set_xticklabels([names[k] for k in order], rotation=25, ha="right")
-    ax.set_xlabel("Punto de la cuenca media del río Paraguay"); ax.set_ylabel("Lluvia acumulada del 15-nov al 13-dic (mm)")
-    ax.legend(); ax.grid(alpha=.5, axis="y"); ax.set_title("Comparativa de lluvia media, máxima y actual acumulada 15-nov a 13-dic\nen 8 puntos del Río Paraguay")
+    ax.set_xlabel("Punto de la cuenca media del río Paraguay"); ax.set_ylabel(f"Lluvia acumulada del {VENT} (mm)")
+    ax.legend(); ax.grid(alpha=.5, axis="y"); ax.set_title(f"Comparativa de lluvia media, máxima y actual acumulada {VENT.replace(' al ', ' a ')}\nen 8 puntos del Río Paraguay")
     src(fig, "Fuente: NOAA CPC, precipitación global basada en pluviómetros (malla 0,5°, datos de 2026 en tiempo casi real). Elaboración propia.", y=-0.12)
     save(fig, theme, "lluvia_cpc.png")
 
@@ -117,7 +118,7 @@ def make(theme):
     tk = pd.date_range("2026-11-10", fin, freq="5D"); ax.set_xticks(tk); ax.set_xticklabels([t.strftime("%d-%b") for t in tk]); ax.set_xlim(pd.Timestamp("2026-11-09"), fin + pd.Timedelta(days=1.5)); ax.grid(alpha=.5)
     ax.set_title("Variación del nivel del río en 4 estaciones en relación a la lluvia media diaria")
     ult_ll = R.dropna(how="all").index[-1]; ult_ll = f"{ult_ll.day}-" + ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][ult_ll.month - 1]
-    src(fig, f"Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta {ult_ll}); niveles, DMH-DINAC Paraguay. Elaboración propia.")
+    src(fig, f"Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta {ult_ll}, los últimos días son preliminares); niveles, DMH-DINAC Paraguay. Elaboración propia.")
     save(fig, theme, "lluvia_vs_nivel.png")
 
     # 5) Estaciones

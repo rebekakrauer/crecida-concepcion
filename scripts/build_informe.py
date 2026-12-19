@@ -6,7 +6,7 @@ _k = kpis()
 sys.path.insert(0,'scripts')
 from dinamico import calc
 D = calc()
-for _a,_v in (("%%FECHA_CORTA%%",D["fecha_corta"]),("%%FECHA_LARGA%%",D["fecha_larga"]),("%%NIVEL_TXT%%",_k["nivel_txt"]),("%%NIVEL%%",_k["nivel"]),("%%RANK%%",_k["rank"]),("%%SUBE_TXT%%",_k["sube_txt"]),("%%SUBE%%",_k["sube"]),("%%LLUVIA%%",_k["lluvia"])):
+for _a,_v in (("%%FECHA_CORTA%%",D["fecha_corta"]),("%%FECHA_LARGA%%",D["fecha_larga"]),("%%NIVEL_TXT%%",_k["nivel_txt"]),("%%NIVEL%%",_k["nivel"]),("%%RANK%%",_k["rank"]),("%%SUBE_TXT%%",_k["sube_txt"]),("%%SUBE%%",_k["sube"]),("%%LLUVIA%%",_k["lluvia"]),("%%LLUVIA_VENT%%",D["lluvia_vent"])):
     HEAD = HEAD.replace(_a,_v); TAIL = TAIL.replace(_a,_v)
 O = pathlib.Path("out")
 def img(name, cap):
@@ -21,7 +21,7 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <li>{D['umbrales_cruzados']}</li>
 <li>{D['datos_b2']}</li>
 <li>El río estaba en ~1,7 m el 15 de noviembre. La subida arrancó el 22-nov, justo después de un temporal (21–25 nov) sobre las cuencas del Apa, Aquidabán, Ypané y el Chaco.</li>
-<li>Con datos basados en pluviómetros (NOAA CPC) la lluvia del 15-nov al 13-dic fue <b>récord de 36 años en 7 de 8 puntos</b>.</li>
+<li>{D['lluvia_bullet']}</li>
 <li>No viene de una onda del Pantanal alto. El agua se suma a lo largo del tramo medio. El tramo bajo del Pantanal (Porto Murtinho) está sobre lo normal, pero Ladário sube poco.</li>
 <li>{D['par_resumen']}</li>
 <li>{D['dmh_prono']}</li>
@@ -46,7 +46,7 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <h2 id="origen">3. ¿De dónde viene el agua?</h2>
 <h3>3.1 Lluvia récord en la cuenca media</h3>
 {img("lluvia_cpc.png","")}
-<p>En Vallemí cayeron 853 mm (el máximo previo era 436 mm), en el Chaco 651 mm y en Concepción 541 mm; lo normal para esas 4 semanas es 145–184 mm. Solo Bahía Negra, el punto más al norte, no marcó récord (187 mm).</p>
+<p>{D['lluvia_31']}</p>
 <p><b>Observación:</b> CPC interpola pocas estaciones en esta región y los datos de 2026 son de tiempo casi real, por lo que cuando CPC los revise, las cifras podrían variar. Este análisis no incluye pluviómetros de la DMH, que permitirían fijar la cifra.</p>
 {img("lluvia_vs_nivel.png","")}
 <p>Las barras muestran la lluvia diaria promedio de seis puntos de la cuenca media (eje izquierdo) y las líneas, el nivel del río en cuatro estaciones (eje derecho). El río reacciona al temporal del 21 al 25 de noviembre y sigue subiendo con los episodios de lluvia de diciembre. En Vallemí faltan los datos del 22 al 25 de noviembre: ni la DMH ni SIAGUAPY los publicaron.</p>
