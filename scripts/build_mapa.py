@@ -58,9 +58,15 @@ block=f'''<h3 id="mapa">3.5 Mapa de estaciones y zona inundada</h3>
 <script>
 (function(){{
 var E={js};
-var map=L.map("mapa-est");window.mapaEst=map;
+var map=L.map("mapa-est",{{maxBoundsViscosity:1}});window.mapaEst=map;
 var tramo=E.filter(function(e){{return e.par=="Paraguay"&&e.lat>-25.6;}}).map(function(e){{return [e.lat,e.lon];}});
-map.fitBounds(tramo,{{padding:[30,30]}});
+function encuadrar(){{   // la vista inicial es tambien el maximo alejamiento: no se puede alejar ni desplazar mas alla de ella
+  map.setMinZoom(0);map.setMaxBounds(null);
+  map.fitBounds(tramo,{{padding:[30,30],animate:false}});
+  map.setMinZoom(map.getZoom());map.setMaxBounds(map.getBounds());
+}}
+encuadrar();
+var _rz;window.addEventListener("resize",function(){{clearTimeout(_rz);_rz=setTimeout(encuadrar,250);}});
 L.tileLayer("https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png",{{maxZoom:18,attribution:"© OpenStreetMap"}}).addTo(map);
 var over=L.layerGroup().addTo(map);
 L.imageOverlay("data:image/png;base64,{png}",[[{b},{l}],[{t},{r}]],{{opacity:.9}}).addTo(over);

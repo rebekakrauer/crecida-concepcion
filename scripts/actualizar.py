@@ -19,13 +19,14 @@ def paso(nombre, script, intentos=1, espera=180, obligatorio=True):
             print(f"{motivo} Se reintenta en {espera // 60} minutos.", flush=True)
             time.sleep(espera)
         elif not obligatorio:
-            print(f"{motivo} Se sigue con los datos de lluvia anteriores.", flush=True); return
+            print(f"{motivo} Se sigue con los datos anteriores de este paso.", flush=True); return
         else:
             raise SystemExit(f"{motivo} No se publicó nada nuevo." + (f" (tras {intentos} intentos)" if intentos > 1 else ""))
 
 paso("Niveles de la DMH", "scripts/actualizar_datos.py", intentos=3, espera=180)
 paso("Estaciones y umbrales (SIAGUAPY)", "scripts/siaguapy_estaciones.py", intentos=3, espera=120)
 paso("Lluvia (NOAA CPC y ERA5)", "scripts/actualizar_lluvia.py", intentos=3, espera=120, obligatorio=False)
+paso("Influencia del Paraná (SIAGUAPY)", "scripts/actualizar_parana.py", intentos=3, espera=120, obligatorio=False)
 paso("Gráficos", "scripts/figuras.py")
 paso("Mapa", "scripts/build_mapa.py")
 paso("Informe", "scripts/build_informe.py")
