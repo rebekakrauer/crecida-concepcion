@@ -105,7 +105,7 @@ footer b{text-transform:uppercase;letter-spacing:.12em;font-size:15px;display:bl
 <div><b>%%NIVEL%%</b><span>%%NIVEL_TXT%%</span></div>
 <div><b>%%RANK%%</b><span>en el ranking de máximos anuales</span></div>
 <div><b>%%SUBE%%</b><span>%%SUBE_TXT%%</span></div>
-<div><b>%%LLUVIA%%</b><span>del promedio de lluvia en la cuenca media normal</span></div>
+<div><b>%%LLUVIA%%</b><span>el promedio normal de lluvia en la cuenca media (15-nov a 13-dic)</span></div>
 </div>
 '''
 TAIL = r'''

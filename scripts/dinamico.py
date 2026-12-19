@@ -57,6 +57,10 @@ def parana_textos(fp, revisado):
     ay_txt = (f"ya superó su máximo de octubre ({f2(ayu)} m contra {f2(ayo)} m el {ayo_f})" if ay_sobre
               else f"está a {round((ayo-ayu)*100)} cm de su máximo de octubre ({f2(ayo)} m el {ayo_f})")
     pp_txt = _cmp(ppu, ppo, ppo_f)
+    # contexto: maximo de toda la serie disponible (para no sugerir que el Parana esta excepcionalmente alto)
+    ppm, ppm_d = float(pp.max()), pp.idxmax()
+    ctx_pp = (f"Como referencia, en la serie de esta estación (desde {fcorta(pp.index[0])}-{pp.index[0].year}) llegó a {f2(ppm)} m el {fcorta(ppm_d)}-{ppm_d.year}, "
+              f"así que hoy no está excepcionalmente alto: lo que cuenta es la rapidez con que sube mientras el Paraguay ya está alto. ") if ppu < ppm - 0.5 else ""
     def alza(c):
         s_ = ser(c); return float(s_.iloc[-1]) - float(s_[:f0].iloc[-1])
     hum, con, pil, alb = alza("humaita"), alza("concepcion"), alza("pilar"), alza("alberdi")
@@ -66,12 +70,12 @@ def parana_textos(fp, revisado):
     if alerta:
         O["par_titulo"] = "3.4 El Paraná: todavía no explica la subida, pero ya es un factor a vigilar"
         O["par_resumen"] = (f"El Paraná todavía no explica esta subida, pero ya es un factor a vigilar. {tapon[0].upper() + tapon[1:]}. "
-                            f"En la confluencia (Paso de Patria) está en {f2(ppu)} m, {pp_txt}, y subió {f2(d3pp)} m en los últimos 3 días; Ayolas, aguas arriba, {ay_txt}.")
+                            f"En la confluencia (Paso de Patria) está en {f2(ppu)} m, {pp_txt}, y subió {f2(d3pp)} m en los últimos 3 días; Ayolas, aguas arriba, {ay_txt}. {ctx_pp.strip()}".strip())
         O["par_32"] = (f"El Paraná, en cambio, bajó hasta fines de noviembre y solo repuntó en diciembre. Hoy, en la confluencia (Paso de Patria) está {pp_txt}, y Ayolas, aguas arriba, {ay_txt}. "
                        f"Si siguiera subiendo, actuaría como un \"tapón\": frenaría la salida del río Paraguay y haría subir su nivel hacia atrás, sobre todo en el sur.")
         O["par_34a"] = (f"Un río grande como el Paraná puede actuar como un \"tapón\" para el Paraguay (en hidráulica se llama remanso): si el Paraná está muy alto en la confluencia (cerca de Paso de Patria), el Paraguay desagua más lento y su nivel sube hacia atrás, sobre todo en el tramo sur. "
                         f"La crecida de Concepción, que está a unos 800 km aguas arriba, empezó el 22-nov, cuando el Paraná estaba bajando: en la confluencia pasó de {f2(ppo)} m el {ppo_f} a {f2(float(mn))} m el {mn_f}. Por eso no explica esta subida. "
-                        f"Pero desde entonces repuntó {f2(sube_min)} m y hoy está en {f2(ppu)} m, {pp_txt}. "
+                        f"Pero desde entonces repuntó {f2(sube_min)} m y hoy está en {f2(ppu)} m, {pp_txt}. {ctx_pp}"
                         f"Humaitá, la estación del Paraguay más cercana a la unión, subió {f2(hum, 1)} m desde el 15-nov, mientras Concepción subió {f2(con, 1)} m. Pilar y Alberdi subieron {f2(pil, 1)} y {f2(alb, 1)} m. "
                         f"Esas subidas coinciden con la onda que baja por el propio Paraguay y, en los últimos días, con el repunte del Paraná; con estos datos no se puede separar cuánto aporta cada uno.")
         O["par_34b_ini"] = (f"Para vigilar: en los últimos 3 días Paso de Patria subió {f2(d3pp)} m y Ayolas {f2(d3ay)} m. "

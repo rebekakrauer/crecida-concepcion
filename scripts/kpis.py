@@ -25,7 +25,7 @@ def kpis():
     ratio = float(act.sum() / prom.reindex(act.index).sum())
     return dict(nivel=fmt(hoy) + " m", nivel_txt=etiqueta_nivel, rank=f"{ORD.get(rank, str(rank)+'.º')} lugar",
                 sube=("+" if cur >= 0 else "−") + fmt(abs(cur), 1) + " m", sube_txt="en 30 días: la subida más rápida del registro" if rapida else f"en 30 días (el récord previo fue {fmt(prev,1)} m)",
-                lluvia=fmt(ratio, 1) + " veces más", ratio=ratio)
+                lluvia=fmt(ratio, 1) + " veces", ratio=ratio)
 
 if __name__ == "__main__":
     print(kpis())
