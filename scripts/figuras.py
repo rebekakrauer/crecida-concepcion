@@ -96,8 +96,8 @@ def make(theme):
     save(fig, theme, "lluvia_cpc.png")
 
     # 4) Lluvia (ERA5) vs nivel
-    R = pd.read_csv("datos/raw/lluvia_puntos_2026.csv", index_col=0, parse_dates=True)["2026-11-10":]
-    D = pd.read_csv("datos/raw/dmh_estaciones.csv", index_col=0, parse_dates=True)["2026-11-10":]
+    R = pd.read_csv("datos/raw/lluvia_puntos_2026.csv", index_col=0, parse_dates=True)["2026-11-15":]
+    D = pd.read_csv("datos/raw/dmh_estaciones.csv", index_col=0, parse_dates=True)["2026-11-15":]
     m = R[["rio_apa_bella_vista", "rio_aquidaban", "rio_ypane", "rio_negro_chaco", "vallemi", "concepcion"]].mean(axis=1)
     fig, ax = plt.subplots(figsize=(11, 5))
     ax.bar(m.index, m.values, color=P["lluvia"], label="Lluvia diaria promedio de 6 puntos (mm, izquierda)")
@@ -115,7 +115,8 @@ def make(theme):
     h2.append(Line2D([0], [0], color=P["mut"], lw=2, ls=(0, (3, 3)))); l2.append("Días sin dato (línea punteada que une los extremos)")
     ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8)
     fin = max(D.index.max(), R.index.max())  # el eje X sigue al ultimo dato disponible (nivel o lluvia)
-    tk = pd.date_range("2026-11-10", fin, freq="5D"); ax.set_xticks(tk); ax.set_xticklabels([t.strftime("%d-%b") for t in tk]); ax.set_xlim(pd.Timestamp("2026-11-09"), fin + pd.Timedelta(days=1.5)); ax.grid(alpha=.5)
+    fin_eje = max(fin, pd.Timestamp("2026-12-20"))   # el eje llega siempre al 20-dic (marcado) o al ultimo dato si es posterior
+    tk = pd.date_range("2026-11-15", fin_eje, freq="5D"); ax.set_xticks(tk); ax.set_xticklabels([t.strftime("%d-%b") for t in tk]); ax.set_xlim(pd.Timestamp("2026-11-14"), fin_eje + pd.Timedelta(days=1.5)); ax.grid(alpha=.5)
     ax.set_title("Variación del nivel del río en 4 estaciones en relación a la lluvia media diaria")
     ult_ll = R.dropna(how="all").index[-1]; ult_ll = f"{ult_ll.day}-" + ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][ult_ll.month - 1]
     src(fig, f"Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta {ult_ll}, los últimos días son preliminares); niveles, DMH-DINAC Paraguay. Elaboración propia.")
