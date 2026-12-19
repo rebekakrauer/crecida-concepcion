@@ -26,6 +26,7 @@ def paso(nombre, script, intentos=1, espera=180, obligatorio=True):
 paso("Niveles de la DMH", "scripts/actualizar_datos.py", intentos=3, espera=180)
 paso("Estaciones y umbrales (SIAGUAPY)", "scripts/siaguapy_estaciones.py", intentos=3, espera=120)
 paso("Lluvia (NOAA CPC y ERA5)", "scripts/actualizar_lluvia.py", intentos=3, espera=120, obligatorio=False)
+paso("Pronóstico de lluvia (modelos numéricos)", "scripts/actualizar_pronostico_lluvia.py", intentos=3, espera=120, obligatorio=False)
 paso("Influencia del Paraná (SIAGUAPY)", "scripts/actualizar_parana.py", intentos=3, espera=120, obligatorio=False)
 paso("Gráficos", "scripts/figuras.py")
 paso("Mapa", "scripts/build_mapa.py")

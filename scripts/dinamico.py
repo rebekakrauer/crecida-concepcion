@@ -60,6 +60,48 @@ def _cmp(x, ref, f_ref):
         return f"{f2(d)} m por debajo de su máximo de octubre ({f2(ref)} m el {f_ref})" if d >= 0.1 else f"{round(d*100)} cm por debajo de su máximo de octubre ({f2(ref)} m el {f_ref})"
     return f"{f2(-d)} m por encima de su máximo de octubre ({f2(ref)} m el {f_ref})" if -d >= 0.1 else f"{round(-d*100)} cm por encima de su máximo de octubre ({f2(ref)} m el {f_ref})"
 
+def sar_limite():
+    """Frase de la seccion 5 sobre la(s) imagen(es) de radar usadas en la zona inundada."""
+    import glob
+    fechas = sorted({json.load(open(f, encoding="utf8"))["fecha_inundacion"] for f in glob.glob("datos/sar/*.json")})
+    if not fechas: return "La zona inundada sale de imágenes de radar Sentinel-1."
+    n = pd.read_csv("datos/concepcion_diario.csv", index_col=0, parse_dates=True).nivel_m.dropna()
+    sube = float(n.iloc[-1]) > float(n[pd.Timestamp(fechas[0])]) + 0.05          # el rio subio desde la imagen mas antigua en uso
+    cola = ", tiene cobertura parcial en algunos tramos y el río siguió subiendo después." if sube else " y tiene cobertura parcial en algunos tramos."
+    if len(fechas) == 1:
+        return f"La zona inundada sale de una sola imagen del {fcorta(fechas[0])}. Detecta agua abierta{cola}"
+    return (f"La zona inundada sale de imágenes de radar del {lista([fcorta(f) for f in fechas])} (cada tramo usa la más reciente que lo cubre). Detecta agua abierta{cola.replace('el río siguió subiendo después', 'en los tramos con imagen más antigua el río siguió subiendo después')}")
+
+def pronostico_lluvia_textos():
+    """Bloque de la seccion 4 con el pronostico de lluvia (modelos numericos). Vacio si no hay datos."""
+    try: J = json.load(open("datos/raw/pronostico_lluvia.json", encoding="utf8"))
+    except Exception: return dict(prono_bloque="", prono_obs3="no sabe si seguirá lloviendo", prono_limite="no incluye lluvia futura")
+    ini, fin_ = pd.Timestamp(J["ventana"][0]), pd.Timestamp(J["ventana"][1]); t7 = J["total7"]; nor = J["normal7"]
+    mod = t7["por_modelo"]; lst = [f"{k} {round(v)} mm" for k, v in sorted(mod.items(), key=lambda kv: -(kv[1] or 0)) if v is not None]
+    rel = "menos que" if t7["medio"] < 0.75 * nor["media"] else ("más que" if t7["medio"] > 1.25 * nor["media"] else "parecido a")
+    rango = f"entre {round(t7['minimo'])} y {round(t7['maximo'])} mm"
+    p1 = (f"Hay un dato que el modelo estadístico de arriba no tiene: la lluvia que viene. Los modelos numéricos ECMWF, GFS e ICON (vía Open-Meteo; no son pronósticos oficiales de la DMH) "
+          f"prevén para los próximos 7 días (del {fcorta(ini)} al {fcorta(fin_)}) {rango} de lluvia en promedio sobre los 6 puntos de la cuenca media ({lista(lst)}). "
+          f"Es {rel} lo normal para esas fechas ({round(nor['media'])} mm, promedio 1991–2025)"
+          + (f" y mucho menos que en los 7 días anteriores ({round(J['previos7'])} mm, con un máximo de unos {round(J['dia_max_obs']['mm'])} mm el {fcorta(J['dia_max_obs']['fecha'])})." if J.get("previos7") and J["previos7"] > 1.5 * t7["medio"] else "."))
+    secos = [pd.Timestamp(d["fecha"]) for d in J["dias"] if d["max"] is not None and d["max"] <= 1.0 and ini <= pd.Timestamp(d["fecha"]) <= fin_]
+    tramo = []
+    for d in sorted(secos):
+        if tramo and (d - tramo[-1]).days == 1: tramo.append(d)
+        else:
+            if len(tramo) >= 3: break
+            tramo = [d]
+    p2 = ""
+    if len(tramo) >= 3:
+        p2 = (f"Los tres modelos coinciden en que del {fcorta(tramo[0])} al {fcorta(tramo[-1])} casi no llueve; en cambio difieren mucho en los primeros días y en el total de la semana. ")
+    p2 += "El pronóstico a 7–10 días es incierto y estos son promedios de 6 puntos: una tormenta local puede dar mucho más."
+    try: lag = json.load(open("datos/raw/parana_influencia.json", encoding="utf8"))["concepcion"]["retardo"]; lagt = f"(de Vallemí a Concepción, unos {lag} días, y más desde los puntos del norte)"
+    except Exception: lagt = "(varios días según el punto)"
+    p3 = (f"La lluvia que cae en la cuenca tarda en reflejarse en Concepción {lagt}, así que el nivel puede seguir subiendo unos días aunque la lluvia pare. "
+          "Este pronóstico no está incorporado a la tabla de arriba, que solo usa niveles pasados; sirve para juzgar si la subida tiende a frenarse o a reanudarse.")
+    bloque = ('<h3>4.1 Pronóstico de lluvia en la cuenca media</h3>\n{IMG}\n' f'<p>{p1}</p>\n<p>{p2}</p>\n<p>{p3}</p>')
+    return dict(prono_bloque=bloque, prono_obs3="no incorpora la lluvia pronosticada (ver 4.1)", prono_limite="no incluye la lluvia pronosticada (ver 4.1)")
+
 def influencia_parana():
     """Texto sobre cuanto influye el Parana en el Paraguay (datos/raw/parana_influencia.json, de actualizar_parana.py).
     Devuelve None si no hay datos; 'activo' indica que el resultado respalda la frase 'no explica Concepcion, pero influye en el tramo bajo'."""
@@ -266,7 +308,7 @@ def calc():
     estado_cur = ("ya por encima del umbral de Desastre (8 m)" if cur >= 8 else "por encima del umbral Crítico (7 m)" if cur >= 7 else "por encima del umbral de Alerta (6 m)" if cur >= 6 else "por debajo del umbral de Alerta (6 m)")
     D["interp_hoy"] = f"Hoy el río está en {f2(cur)} m, {estado_cur}." + (" Es además el nivel más alto de toda la serie." if historico else "")
     D["n_anios_est"] = str(len(h7["anios"]))
-    D.update(lluvia_textos())
+    D.update(lluvia_textos()); D.update(pronostico_lluvia_textos()); D["sar_limite"] = sar_limite()
     v = E["vallemi"]; vm = h7["v_max"]
     D["obs_vallemi"] = (f"Vallemí hoy ({f2(v)} m) supera el máximo de esos años ({f2(vm, 1)} m), así que el método extrapola" if v > vm else f"Vallemí hoy ({f2(v)} m) está dentro del rango de esos años (máximo {f2(vm, 1)} m)")
     fp = fecha_pronostico_dmh()

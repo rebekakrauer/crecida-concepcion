@@ -122,6 +122,26 @@ def make(theme):
     src(fig, f"Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta {ult_ll}, los últimos días son preliminares); niveles, DMH-DINAC Paraguay. Elaboración propia.")
     save(fig, theme, "lluvia_vs_nivel.png")
 
+    # 4b) Pronostico de lluvia (modelos numericos) junto con la lluvia reciente
+    pj = pathlib.Path("datos/raw/pronostico_lluvia.json")
+    if pj.exists():
+        J = json.load(open(pj, encoding="utf8")); hoy_ = pd.Timestamp(J["fecha"])
+        obs = R[["rio_apa_bella_vista", "rio_aquidaban", "rio_ypane", "rio_negro_chaco", "vallemi", "concepcion"]].mean(axis=1).dropna()
+        obs = obs[hoy_ - pd.Timedelta(days=11):hoy_ - pd.Timedelta(days=1)]
+        pr = pd.DataFrame(J["dias"]); pr["fecha"] = pd.to_datetime(pr.fecha); pr = pr.dropna(subset=["ens"])
+        fig, ax = plt.subplots(figsize=(11, 4.6))
+        ax.bar(obs.index, obs.values, color=P["lluvia"], width=.8, label="Lluvia observada (ERA5, promedio de 6 puntos)")
+        ax.bar(pr.fecha, pr.ens, color=P["acc"], width=.8, alpha=.55, hatch="//", edgecolor=P["acc"], label="Pronóstico (promedio de los modelos)")
+        ax.errorbar(pr.fecha, pr.ens, yerr=[pr.ens - pr["min"], pr["max"] - pr.ens], fmt="none", ecolor=P["fg"], elinewidth=1.2, capsize=3, label="Rango entre modelos (mín.–máx.)")
+        ax.axhline(J["normal7"]["media"] / 7, color=P["mut"], ls="--", lw=1.2, label=f"Lo normal en estas fechas (promedio diario {J['normal7']['anios'] and '1991–2025'})")
+        ax.axvline(hoy_ - pd.Timedelta(hours=12), color=P["mut"], lw=1, ls=":")
+        ax.text(hoy_ - pd.Timedelta(hours=10), ax.get_ylim()[1] * .96, "hoy", color=P["mut"], fontsize=8, va="top")
+        ax.set_ylabel("Lluvia diaria promedio de 6 puntos (mm)"); ax.set_xlabel("Fecha")
+        tk = pd.date_range(obs.index.min(), pr.fecha.max(), freq="2D"); ax.set_xticks(tk); ax.set_xticklabels([t.strftime("%d-%b") for t in tk]); ax.grid(alpha=.5, axis="y")
+        ax.legend(fontsize=8, loc="upper right"); ax.set_title("Lluvia en la cuenca media: últimos días y pronóstico de los próximos 10 días")
+        src(fig, "Fuentes: observado, ERA5 (Copernicus/ECMWF, vía Open-Meteo; los últimos días son preliminares); pronóstico, modelos ECMWF IFS, GFS e ICON vía Open-Meteo (no es un pronóstico oficial de la DMH). Elaboración propia.", y=-0.08)
+        save(fig, theme, "pronostico_lluvia.png")
+
     # 5) Estaciones
     w = pd.read_csv("datos/raw/dmh_estaciones.csv", index_col=0, parse_dates=True)["2026-10-15":]
     nm = {"isla_margarita": "Isla Margarita", "fuerte_olimpo": "Fuerte Olimpo", "bahia_negra": "Bahía Negra", "vallemi": "Vallemí", "concepcion": "Concepción", "rosario": "Rosario", "antequera": "Pto. Antequera", "villeta": "Villeta", "asuncion": "Asunción", "ita_enramada": "Itá Enramada", "humaita": "Humaitá", "alberdi": "Alberdi", "pilar": "Pilar",

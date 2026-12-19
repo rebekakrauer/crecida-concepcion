@@ -16,6 +16,9 @@ def img(name, cap):
         ims += f'<img class="t-{t}" src="data:image/png;base64,{b}" alt="{cap}">'
     return f'<figure>{ims}{"<figcaption>"+cap+"</figcaption>" if cap else ""}</figure>'
 
+_pf = pathlib.Path("out/fig/light/pronostico_lluvia.png")
+PRONO = D["prono_bloque"].replace("{IMG}", img("pronostico_lluvia.png", "") if _pf.exists() else "") if D["prono_bloque"] and _pf.exists() else ""
+
 MAP = pathlib.Path("out/mapa_block.html").read_text(encoding="utf-8")
 html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <li>{D['umbrales_cruzados']}</li>
@@ -66,15 +69,16 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <p>La estimación se hizo con datos del propio historial de la DMH: el nivel diario de Concepción y de dos estaciones aguas arriba (Vallemí y Fuerte Olimpo) entre 2005 y 2026. Se tomaron de ese historial los {D['est_datos']} en que Concepción estaba sobre 5 m y subiendo, y se miró cuánto cambió el nivel 7 y 14 días después. Con eso se ajustó una fórmula simple (regresión lineal) que usa el nivel y la subida de los últimos 3 días en las tres estaciones, y se aplicó al {D['est_aplicar']}.</p>
 <p><b>Cómo interpretar la tabla.</b> {D['interp_hoy']} La tabla dice cuál es la probabilidad de que el nivel <i>de ese día futuro</i> (no el pico) esté por encima de cada valor. El rango p10–p90 deja afuera el 10 % más bajo y el 10 % más alto de los errores que el método cometió en el pasado.</p>
 {D['tabla_est']}
-<p><b>Observación:</b> (1) el resultado cambia según los años que se usen; (2) solo hay {D['n_anios_est']} años de crecidas comparables y {D['obs_vallemi']}; (3) no sabe si seguirá lloviendo, ni incluye la onda de Ladário/Porto Murtinho ni el Paraná; (4) {D['dmh_prono_obs']}. Sirve como orden de magnitud: es probable que el río siga subiendo unos días, pero no hay base para fijar un pico.</p>
+<p><b>Observación:</b> (1) el resultado cambia según los años que se usen; (2) solo hay {D['n_anios_est']} años de crecidas comparables y {D['obs_vallemi']}; (3) {D['prono_obs3']}, ni incluye la onda de Ladário/Porto Murtinho ni el Paraná; (4) {D['dmh_prono_obs']}. Sirve como orden de magnitud: es probable que el río siga subiendo unos días, pero no hay base para fijar un pico.</p>
+{PRONO}
 
 <h2 id="limites">5. Límites del análisis</h2>
 <ul>
 <li>Es un análisis propio con datos públicos de la DMH, el MADES, NOAA y el satélite Sentinel-1, no un informe oficial.</li>
 <li>El origen del agua (lluvia en la cuenca media) se dedujo comparando estaciones y lluvia. No hay datos de caudal de los afluentes (Apa, Aquidabán, Ypané) para confirmarlo.</li>
 <li>La lluvia sale de un análisis con pocos pluviómetros en esta región. No se usaron pluviómetros de la DMH, que permitirían fijar las cifras exactas.</li>
-<li>La estimación a 7 y 14 días es un orden de magnitud: depende de los años elegidos, usa pocos años comparables y no incluye lluvia futura.</li>
-<li>La zona inundada sale de una sola imagen del 12-dic. Detecta agua abierta, tiene cobertura parcial en algunos tramos y el río siguió subiendo después.</li>
+<li>La estimación a 7 y 14 días es un orden de magnitud: depende de los años elegidos, usa pocos años comparables y {D['prono_limite']}.</li>
+<li>{D['sar_limite']}</li>
 <li>{D['dmh_prono_lim']} Además, faltan los datos de Vallemí del 22 al 25-nov.</li>
 </ul>
 
