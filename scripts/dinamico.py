@@ -156,9 +156,12 @@ def calc():
     # ranking del maximo anual
     rank = int((completos > cur).sum()) + 1
     d3 = float(n.iloc[-1] - n.iloc[-4]); tend = "todavía sube" if d3 > 0.02 else ("ya empezó a bajar" if d3 < -0.02 else "se mantiene")
-    D["rank_txt"] = f"{rank}.º"; D["anio"] = str(y)
+    rec_v = float(completos.max()); rec_y = int(completos.idxmax()); rec_f = f"{fcorta(n[str(rec_y)].idxmax())}-{rec_y}"
+    historico = cur > rec_v      # el nivel actual supera el maximo de toda la serie anterior
+    D["rank_txt"] = "1.er" if rank == 1 else f"{rank}.º"; D["anio"] = str(y)
     D["pico_txt"] = "todavía no llegó a su pico" if d3 > 0.02 else ("puede que ya haya pasado su pico" if d3 < -0.02 else "su pico podría estar cerca")
-    D["datos_b2"] = f"El nivel ({f2(cur)} m) ya es el {rank}.º máximo anual en {n_anios} años y {tend}. Además es <b>fuera de temporada</b>: ningún máximo anual de noviembre a enero había pasado de 7,0 m."
+    _rk = (f"el <b>máximo histórico</b> de la serie: supera el récord de {f2(rec_v)} m del {rec_f}" if historico else f"el {rank}.º máximo anual en {n_anios} años")
+    D["datos_b2"] = f"El nivel ({f2(cur)} m) es {_rk} y {tend}. Además es <b>fuera de temporada</b>: ningún máximo anual de noviembre a enero había pasado de 7,0 m."
     # tabla de ranking
     top = pd.concat([completos, pd.Series({y: float(n[str(y)].max())})]).sort_values(ascending=False)
     fecha_max = {a: n[str(a)].idxmax() for a in top.index}
@@ -182,7 +185,7 @@ def calc():
     # estado de las estaciones con umbral
     try:
         est = json.load(open("datos/estado_estaciones.json", encoding="utf8"))
-        orden = ["Desastre", "Crítico", "Alerta", "Normal"]; g = {o: [e["n"] for e in est if e["st"] == o] for o in orden}
+        orden = ["Desastre", "Crítico", "Alerta", "Normal"]; g = {o: [e["n"] for e in est if e.get("so", e["st"]) == o] for o in orden}
         estado = "; ".join(f"{lista(g[o])} en <b>{o}</b>" if o in ("Desastre", "Crítico") else f"{lista(g[o])} en {o}" for o in orden if g[o])
     except Exception:
         estado = ""
@@ -190,7 +193,8 @@ def calc():
         f"En {y} el río pasó {D['cruces_cortos']}. Antes de {y}, {a6} años habían llegado a 6 m, {a7} a 7 m y solo {a8} ({lista(anios8)}) a 8 m. "
         f"Estado oficial al {D['fecha_corta']}: {estado}.")
     if k == 0:
-        D["parrafo_rara"] = f"En {n_anios} años completos ningún año superó los {f2(cur)} m de hoy: sería un récord."
+        D["parrafo_rara"] = (f"En {n_anios} años completos ningún año había llegado a los {f2(cur)} m de hoy: el nivel actual supera el récord anterior de {f2(rec_v)} m ({rec_f}). "
+                             f"Con un solo evento de este tamaño en la serie no se puede calcular cada cuántos años ocurre: es una crecida sin precedente en {n_anios} años de registro.")
     else:
         cada = int(round(n_anios / k / 5.0) * 5) or 5
         D["parrafo_rara"] = (f"En {n_anios} años completos, solo {k} {'vez' if k == 1 else 'veces'} el río superó los {f2(cur)} m de hoy ({lista(list(sup.index))}). Eso equivale a algo así como una vez cada {cada} años, "
@@ -203,15 +207,16 @@ def calc():
         fe = E["fecha"] + pd.Timedelta(days=k)
         return f'<tr><td>{k} días ({fcorta(fe)})</td><td class="n">~{f2(hh["nivel"], 1)} m</td><td class="n">{f2(hh["p10"], 1)}–{f2(hh["p90"], 1)}</td>' + "".join(f'<td class="n">{round(hh["prob"][t])} %</td>' for t in thr) + "</tr>"
     D["tabla_est"] = f'<table><tr><th>Dentro de…</th><th class="n">Nivel estimado</th><th class="n">Rango p10–p90</th>{cab}</tr>\n{fila(7, h7)}\n{fila(14, h14)}\n</table>'
-    rec_ = 8.66
+    rec_ = 8.66 if 8.66 in thr else thr[0]       # si el record ya se supero, se usa el primer umbral de la tabla
     pr7, pr14 = round(h7["prob"].get(rec_, 0)), round(h14["prob"].get(rec_, 0))
+    _ref = "el récord de 8,66 m" if rec_ == 8.66 else f"{tf(rec_)} m"
     D["datos_est"] = (f"Estimación estadística: dentro de 7 días el nivel estaría cerca de {f2(h7['nivel'], 1)} m (rango {f2(h7['p10'], 1)}–{f2(h7['p90'], 1)}). "
-                      f"Hay ~{pr7} % de probabilidad de que ese día supere el récord de 8,66 m, y ~{pr14} % dentro de 14 días. El resultado cambia según los años que se usen, así que no es una predicción.")
+                      f"Hay ~{pr7} % de probabilidad de que ese día supere {_ref}, y ~{pr14} % dentro de 14 días. El resultado cambia según los años que se usen, así que no es una predicción.")
     an = [a for a in h7["anios"] if a != y]; con_actual = y in h7["anios"]
     D["est_datos"] = (f"{h7['n_dias']} días, de {len(h7['anios'])} años distintos ({lista(rangos(an))}{', además de ' + str(y) if con_actual else ''})")
     D["est_aplicar"] = D["fecha_corta"] if E["fecha"] == last else f"{fcorta(E['fecha'])}-{E['fecha'].year}"
     estado_cur = ("ya por encima del umbral de Desastre (8 m)" if cur >= 8 else "por encima del umbral Crítico (7 m)" if cur >= 7 else "por encima del umbral de Alerta (6 m)" if cur >= 6 else "por debajo del umbral de Alerta (6 m)")
-    D["interp_hoy"] = f"Hoy el río está en {f2(cur)} m, {estado_cur}."
+    D["interp_hoy"] = f"Hoy el río está en {f2(cur)} m, {estado_cur}." + (" Es además el nivel más alto de toda la serie." if historico else "")
     D["n_anios_est"] = str(len(h7["anios"]))
     v = E["vallemi"]; vm = h7["v_max"]
     D["obs_vallemi"] = (f"Vallemí hoy ({f2(v)} m) supera el máximo de esos años ({f2(vm, 1)} m), así que el método extrapola" if v > vm else f"Vallemí hoy ({f2(v)} m) está dentro del rango de esos años (máximo {f2(vm, 1)} m)")

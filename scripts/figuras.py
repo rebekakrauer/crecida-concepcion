@@ -37,6 +37,8 @@ def save(fig, theme, name):
     im.save(d / name, optimize=True)
 
 
+SUPERADO = float(n.iloc[-1]) > float(n[n.index.year < n.index[-1].year].max())   # el nivel actual ya supero el maximo anterior
+
 def make(theme):
     P = PAL[theme]; style(P)
     def src(fig, txt, y=-0.01):
@@ -58,7 +60,7 @@ def make(theme):
         ax.plot(x, s.values, color=c, lw=lw, label=f"{y}" + (f" (hasta el {ULT})" if y == 2026 else ""))
     for v_, nm_, c_ in umbrales:
         ax.axhline(v_, color=c_, ls=":", lw=1.3); ax.text(pd.Timestamp("2001-08-15"), v_ + .06, nm_, color=c_, fontsize=8, ha="left")
-    ax.axhline(8.66, color=P["fg"], ls="--", lw=.8); ax.text(pd.Timestamp("2001-01-05"), 8.72, "récord histórico 8,66 m (20-may-1992)", fontsize=9)
+    ax.axhline(8.66, color=P["fg"], ls="--", lw=.8); ax.text(pd.Timestamp("2001-01-05"), 8.72, ("récord anterior" if SUPERADO else "récord histórico") + " 8,66 m (20-may-1992)", fontsize=9)
     ax.xaxis.set_major_locator(mdates.MonthLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     ax.set_xlabel("Mes del año"); ax.set_ylabel(YL); ax.grid(alpha=.5); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=5, frameon=False)
     ax.set_title("Nivel diario del río Paraguay en Concepción: 2026 frente a años de crecida crítica")
@@ -71,7 +73,7 @@ def make(theme):
     ax.bar(a.index, a.values, color=[P["acc"] if y == 2026 else P["bar"] for y in a.index]); ax.set_xlim(1899, 2032)
     for v_, nm_, c_ in umbrales:
         ax.axhline(v_, color=c_, ls=":", lw=1.3); ax.text(1900.5, v_ + .05, nm_, color=c_, fontsize=8, bbox=dict(fc=P["bg"], ec="none", pad=1))
-    ax.axhline(8.66, ls="--", c=P["fg"], lw=.8); ax.text(1960, 8.74, "récord: 8,66 m (1992)", fontsize=9)
+    ax.axhline(8.66, ls="--", c=P["fg"], lw=.8); ax.text(1960, 8.74, ("récord anterior" if SUPERADO else "récord") + ": 8,66 m (1992)", fontsize=9)
     ax.set_xlabel("Año"); ax.set_ylabel("Nivel más alto del año del río Paraguay\nen Concepción (m, regla DMH)"); ax.grid(alpha=.5, axis="y")
     ax.set_title("Nivel más alto alcanzado cada año por el río Paraguay en Concepción, 1909–2026")
     src(fig, F_DMH + " 2026 (en color) es el año en curso: el nivel aún sube.")
