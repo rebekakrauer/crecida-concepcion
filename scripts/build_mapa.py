@@ -6,7 +6,8 @@ png=base64.b64encode(open("datos/capas/concepcion.png","rb").read()).decode()
 # ---- estaciones
 est=json.load(open(D+"siaguapy_estaciones.json",encoding="utf8"))
 dm=pd.read_csv(D+"dmh_estaciones.csv",index_col=0,parse_dates=True)
-alias={"Rosario":"rosario","Pto. Antequera":"antequera","Villeta":"villeta","Asunción":"asuncion","Alberdi":"alberdi","Pilar":"pilar","Paso de Patria":"paso_de_patria_parana"}
+alias={"Rosario":"rosario","Pto. Antequera":"antequera","Villeta":"villeta","Asunción":"asuncion","Alberdi":"alberdi","Pilar":"pilar","Paso de Patria":"paso_de_patria_parana",
+       "Isla Margarita":"isla_margarita","Fuerte Olimpo":"fuerte_olimpo","Bahía Negra":"bahia_negra","Vallemí":"vallemi","Concepción":"concepcion","Itá Enramada":"ita_enramada","Humaitá":"humaita","Ayolas":"ayolas_parana"}
 MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]
 def fdt(ts):
     ts=pd.Timestamp(ts); return f"{ts.day}-{MESES[ts.month-1]}-{ts.year}"
@@ -22,7 +23,9 @@ for e in est:
     nm=next((v for k_,v in FIX.items() if e["nombre"].startswith(k_)),e["nombre"])
     lv=e["ultimo"]; fecha=fdt(pd.to_datetime(e["fecha"],unit="ms"))
     k=alias.get(nm)
-    if lv is None and k and k in dm: s=dm[k].dropna(); lv=float(s.iloc[-1]); fecha=fdt(s.index[-1])
+    if k and k in dm:   # si la DMH tiene un dato mas reciente que SIAGUAPY (o SIAGUAPY no responde), se usa el de la DMH
+        s=dm[k].dropna()
+        if len(s) and (lv is None or s.index[-1]>pd.to_datetime(e["fecha"],unit="ms").normalize()): lv=float(s.iloc[-1]); fecha=fdt(s.index[-1])
     if lv is None or e["lat"]>-19.5 and "Ladario" in nm: continue
     st="Sin umbral oficial"; col="#8a8a8a"; hist=""
     if e["desastre"] is not None:
