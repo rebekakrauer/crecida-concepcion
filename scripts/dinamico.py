@@ -1,7 +1,7 @@
 """Textos y tablas del informe que dependen de los datos (se recalculan en cada actualizacion)."""
 import json, re, datetime as dt
 import numpy as np, pandas as pd
-from estimacion import estimar
+from estimacion import estimar_largo
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 AB = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -289,28 +289,37 @@ def calc():
         cada = int(round(n_anios / k / 5.0) * 5) or 5
         D["parrafo_rara"] = (f"En {n_anios} años completos, solo {k} {'vez' if k == 1 else 'veces'} el río superó los {f2(cur)} m de hoy ({lista(list(sup.index))}). Eso equivale a algo así como una vez cada {cada} años, "
                              f"o una probabilidad de ~{round(100 * k / n_anios)} % cada año. Es un orden de magnitud: no quiere decir que se repita justo cada {cada} años; puede haber dos seguidas o ninguna en {cada * 2} años.")
-    # estimacion
-    E = estimar(); h7, h14 = E["h"][7], E["h"][14]; thr = E["umbrales"]
+    # estimacion (modelo largo: solo Concepcion, serie desde 1909)
+    E = estimar_largo(); h7, h14, hp = E["h"]["h7"], E["h"]["h14"], E["h"]["pico"]; thr = E["umbrales"]; fe0 = E["fecha"]
     def tf(t): return f2(t, 2 if abs(t * 10 - round(t * 10)) > 1e-9 else 1)
-    cab = "".join(f'<th class="n">{"Prob. de estar sobre " if i == 0 else "sobre "}{tf(t)} m{" (récord)" if abs(t - 8.66) < 1e-9 else ""}</th>' for i, t in enumerate(thr))
-    def fila(k, hh):
-        fe = E["fecha"] + pd.Timedelta(days=k)
-        return f'<tr><td>{k} días ({fcorta(fe)})</td><td class="n">~{f2(hh["nivel"], 1)} m</td><td class="n">{f2(hh["p10"], 1)}–{f2(hh["p90"], 1)}</td>' + "".join(f'<td class="n">{round(hh["prob"][t])} %</td>' for t in thr) + "</tr>"
-    D["tabla_est"] = f'<table><tr><th>Dentro de…</th><th class="n">Nivel estimado</th><th class="n">Rango p10–p90</th>{cab}</tr>\n{fila(7, h7)}\n{fila(14, h14)}\n</table>'
-    rec_ = 8.66 if 8.66 in thr else thr[0]       # si el record ya se supero, se usa el primer umbral de la tabla
-    pr7, pr14 = round(h7["prob"].get(rec_, 0)), round(h14["prob"].get(rec_, 0))
-    _ref = "el récord de 8,66 m" if rec_ == 8.66 else f"{tf(rec_)} m"
-    D["datos_est"] = (f"Estimación estadística: dentro de 7 días el nivel estaría cerca de {f2(h7['nivel'], 1)} m (rango {f2(h7['p10'], 1)}–{f2(h7['p90'], 1)}). "
-                      f"Hay ~{pr7} % de probabilidad de que ese día supere {_ref}, y ~{pr14} % dentro de 14 días. El resultado cambia según los años que se usen, así que no es una predicción.")
-    an = [a for a in h7["anios"] if a != y]; con_actual = y in h7["anios"]
-    D["est_datos"] = (f"{h7['n_dias']} días, de {len(h7['anios'])} años distintos ({lista(rangos(an))}{', además de ' + str(y) if con_actual else ''})")
+    cab = "".join(f'<th class="n">{"Prob. de superar " if i == 0 else "superar "}{tf(t)} m{" (récord)" if abs(t - 8.66) < 1e-9 else ""}</th>' for i, t in enumerate(thr))
+    dmed = int(round(hp["dias"]["med"])); dq1 = int(round(hp["dias"]["q25"])); dq3 = int(round(hp["dias"]["q75"]))
+    def fila(txt, hh):
+        return f'<tr><td>{txt}</td><td class="n">~{f2(hh["nivel"], 1)} m</td><td class="n">{f2(hh["p10"], 1)}–{f2(hh["p90"], 1)}</td>' + "".join(f'<td class="n">{round(hh["prob"][t])} %</td>' for t in thr) + "</tr>"
+    D["tabla_est"] = (f'<table><tr><th>Escenario</th><th class="n">Estimación</th><th class="n">Rango p10–p90</th>{cab}</tr>\n'
+                      f'{fila("Nivel dentro de 7 días (" + fcorta(fe0 + pd.Timedelta(days=7)) + ")", h7)}\n'
+                      f'{fila("Pico: máximo de los próximos 21 días", hp)}\n</table>')
+    _ref = f"{tf(thr[0])} m"
+    D["datos_est"] = (f"Estimación estadística: dentro de 7 días el nivel estaría cerca de {f2(h7['nivel'], 1)} m (rango {f2(h7['p10'], 1)}–{f2(h7['p90'], 1)}) y el pico de los próximos 21 días, "
+                      f"cerca de {f2(hp['nivel'], 1)} m (rango {f2(hp['p10'], 1)}–{f2(hp['p90'], 1)}). El momento del pico es muy incierto: en situaciones parecidas llegó entre {dq1} y {dq3} días después (típico: ~{dmed}). "
+                      f"Hay ~{round(hp['prob'][thr[0]])} % de probabilidad de que el pico supere {_ref}. Es una estimación con error grande, no una predicción.")
+    D["est_datos"] = (f"{h7['n_dias']:,} días de {len(h7['anios'])} años distintos".replace(",", "."))
+    D["pico_dias_q1"] = str(dq1); D["pico_dias_q3"] = str(dq3)
+    D["est_sit"] = f"{hp['n_sit']} días de {len(hp['anios_sit'])} años distintos ({lista(rangos(hp['anios_sit']))})"
+    D["est_valid"] = (f"en pruebas con años pasados (dejando cada año fuera de la fórmula), el error típico en situaciones parecidas a hoy fue de {f2(h7['rmse_sit'], 2)} m a 7 días "
+                      f"y de {f2(hp['rmse_sit'], 2)} m para el pico, contra {f2(h7['base_sit'], 2)} m y {f2(hp['base_sit'], 2)} m al suponer que el nivel no cambia. "
+                      f"A 14 días el error fue de {f2(h14['rmse_sit'], 2)} m contra {f2(h14['base_sit'], 2)} m, casi sin mejora, por eso no se da una cifra a 14 días")
     D["est_aplicar"] = D["fecha_corta"] if E["fecha"] == last else f"{fcorta(E['fecha'])}-{E['fecha'].year}"
     estado_cur = ("ya por encima del umbral de Desastre (8 m)" if cur >= 8 else "por encima del umbral Crítico (7 m)" if cur >= 7 else "por encima del umbral de Alerta (6 m)" if cur >= 6 else "por debajo del umbral de Alerta (6 m)")
     D["interp_hoy"] = f"Hoy el río está en {f2(cur)} m, {estado_cur}." + (" Es además el nivel más alto de toda la serie." if historico else "")
-    D["n_anios_est"] = str(len(h7["anios"]))
+    sg = E["sesgo7"]
+    if sg["media"] is not None and sg["n"] >= 3 and abs(sg["media"]) >= 0.2:
+        _sg = f" En esta crecida, el mismo método (sin usar 2026 para ajustarlo) habría quedado en promedio {f2(abs(sg['media']), 1)} m {'por debajo' if sg['media'] > 0 else 'por encima'} de lo que ocurrió 7 días después, en las {sg['n']} comparaciones posibles de los últimos días."
+    else: _sg = ""
+    cm = h7["c_max"]
+    _ext = (f"el río ({f2(cur)} m) supera el máximo del historial usado ({f2(cm)} m), así que el método extrapola" if cur > cm else f"el río ({f2(cur)} m) está dentro del rango del historial usado (máximo {f2(cm)} m)")
+    D["est_obs_li"] = f"<li>{D['est_valid'][0].upper() + D['est_valid'][1:]}.</li>\n<li>Hoy {_ext}.</li>" + (f"\n<li>{_sg.strip()}</li>" if _sg else "")
     D.update(lluvia_textos()); D.update(pronostico_lluvia_textos()); D["sar_limite"] = sar_limite()
-    v = E["vallemi"]; vm = h7["v_max"]
-    D["obs_vallemi"] = (f"Vallemí hoy ({f2(v)} m) supera el máximo de esos años ({f2(vm, 1)} m), así que el método extrapola" if v > vm else f"Vallemí hoy ({f2(v)} m) está dentro del rango de esos años (máximo {f2(vm, 1)} m)")
     fp = fecha_pronostico_dmh()
     REV = "16 de diciembre de 2026"  # boletin cuyas graficas se revisaron a mano (caudal casi plano, sin la crecida)
     if fp is None or fp.startswith("30 de noviembre"):

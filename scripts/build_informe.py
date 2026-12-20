@@ -66,10 +66,16 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 
 {MAP}
 <h2 id="estimacion">4. ¿Hasta dónde podría subir en los próximos días? (estimación estadística)</h2>
-<p>La estimación se hizo con datos del propio historial de la DMH: el nivel diario de Concepción y de dos estaciones aguas arriba (Vallemí y Fuerte Olimpo) entre 2005 y 2026. Se tomaron de ese historial los {D['est_datos']} en que Concepción estaba sobre 5 m y subiendo, y se miró cuánto cambió el nivel 7 y 14 días después. Con eso se ajustó una fórmula simple (regresión lineal) que usa el nivel y la subida de los últimos 3 días en las tres estaciones, y se aplicó al {D['est_aplicar']}.</p>
-<p><b>Cómo interpretar la tabla.</b> {D['interp_hoy']} La tabla dice cuál es la probabilidad de que el nivel <i>de ese día futuro</i> (no el pico) esté por encima de cada valor. El rango p10–p90 deja afuera el 10 % más bajo y el 10 % más alto de los errores que el método cometió en el pasado.</p>
+<p>La estimación usa solo el <b>nivel diario de Concepción desde 1909</b> ({D['est_datos']} en que el río estaba sobre 5 m y subiendo). De cada uno se miró cuánto cambió el nivel 7 días después y cuánto más subió hasta su máximo de los 21 días siguientes. Con eso se ajustó una fórmula simple (regresión) que usa el nivel actual y cuánto subió en los últimos 3, 7 y 14 días, y se aplicó al {D['est_aplicar']}. Los rangos salen de los errores que el método cometió en {D['est_sit']}: situaciones parecidas a hoy (río sobre 6,5 m y subiendo más de 0,5 m en 7 días).</p>
+<p><b>Cómo interpretar la tabla.</b> {D['interp_hoy']} La primera fila es el nivel de ese día futuro; la segunda es el máximo que alcanzaría en los próximos 21 días (nunca menor que el de hoy). El rango p10–p90 deja afuera el 10 % más bajo y el 10 % más alto de los errores del método. El momento del pico es lo más incierto: en situaciones parecidas pasó entre los {D['pico_dias_q1']} y los {D['pico_dias_q3']} días siguientes.</p>
 {D['tabla_est']}
-<p><b>Observación:</b> (1) el resultado cambia según los años que se usen; (2) solo hay {D['n_anios_est']} años de crecidas comparables y {D['obs_vallemi']}; (3) {D['prono_obs3']}, ni incluye la onda de Ladário/Porto Murtinho ni el Paraná; (4) {D['dmh_prono_obs']}. Sirve como orden de magnitud: es probable que el río siga subiendo unos días, pero no hay base para fijar un pico.</p>
+<p><b>Observación:</b></p>
+<ul>
+{D['est_obs_li']}
+<li>El método {D['prono_obs3']}, ni incluye la onda de Ladário/Porto Murtinho, el nivel de Bahía Negra ni el Paraná.</li>
+<li>Además, {D['dmh_prono_obs']}.</li>
+</ul>
+<p>Sirve como orden de magnitud: es probable que el río siga subiendo unos días, pero no hay base para fijar el pico.</p>
 {PRONO}
 
 <h2 id="limites">5. Límites del análisis</h2>
@@ -77,7 +83,7 @@ html = HEAD + f"""<div class="box" id="resumen"><b>Datos</b><ul>
 <li>Es un análisis propio con datos públicos de la DMH, el MADES, NOAA y el satélite Sentinel-1, no un informe oficial.</li>
 <li>El origen del agua (lluvia en la cuenca media) se dedujo comparando estaciones y lluvia. No hay datos de caudal de los afluentes (Apa, Aquidabán, Ypané) para confirmarlo.</li>
 <li>La lluvia sale de un análisis con pocos pluviómetros en esta región. No se usaron pluviómetros de la DMH, que permitirían fijar las cifras exactas.</li>
-<li>La estimación a 7 y 14 días es un orden de magnitud: depende de los años elegidos, usa pocos años comparables y {D['prono_limite']}.</li>
+<li>La estimación del nivel a 7 días y del pico es un orden de magnitud: usa solo el historial de Concepción, hay pocas crecidas parecidas a la actual y {D['prono_limite']}.</li>
 <li>{D['sar_limite']}</li>
 <li>{D['dmh_prono_lim']} Además, faltan los datos de Vallemí del 22 al 25-nov.</li>
 </ul>
