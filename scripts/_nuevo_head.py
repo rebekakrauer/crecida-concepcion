@@ -130,4 +130,5 @@ document.querySelector(".side-btn").addEventListener("click",function(){if(mob()
 try{if(localStorage.getItem("menu")==="0"&&!mob())body.classList.add("menu-closed")}catch(e){}
 window.addEventListener("resize",function(){body.classList.remove("menu-open");sync()});sync();})();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2f2c90669e7e43488317225921eae100"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>'''
