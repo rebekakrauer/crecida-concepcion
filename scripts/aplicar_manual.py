@@ -21,6 +21,8 @@ print("Datos manuales aplicados:", n, "| Concepcion:", con.dropna().index[-1].da
 import json, os
 ult = con.dropna().index[-1]
 mc = m[(m.estacion == "concepcion") & (m.fecha == ult)]
-if len(mc) and abs(float(con[ult]) - float(mc.nivel_m.iloc[0])) < 1e-9:
+try: dmh_ult = pd.Timestamp(open("datos/raw/dmh_ultima_fecha.txt").read().strip())
+except Exception: dmh_ult = pd.Timestamp("1900-01-01")
+if len(mc) and ult > dmh_ult and abs(float(con[ult]) - float(mc.nivel_m.iloc[0])) < 1e-9:
     json.dump({"concepcion": "Prefectura Naval", "fecha": str(ult.date())}, open("datos/fuente_ultimo.json", "w"))
 elif os.path.exists("datos/fuente_ultimo.json"): os.remove("datos/fuente_ultimo.json")

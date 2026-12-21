@@ -74,6 +74,7 @@ def make(theme):
     for v_, nm_, c_ in umbrales:
         ax.axhline(v_, color=c_, ls=":", lw=1.3); ax.text(1900.5, v_ + .05, nm_, color=c_, fontsize=8, bbox=dict(fc=P["bg"], ec="none", pad=1))
     ax.axhline(8.66, ls="--", c=P["fg"], lw=.8); ax.text(1960, 8.74, ("récord anterior" if SUPERADO else "récord") + ": 8,66 m (1992)", fontsize=9)
+    ax.set_ylim(0, max(10, int(np.ceil(a.max() + .3)))); ax.set_yticks(range(0, int(ax.get_ylim()[1]) + 1))   # escala hasta 10 m (o más si el río lo supera)
     ax.set_xlabel("Año"); ax.set_ylabel("Nivel más alto del año del río Paraguay\nen Concepción (m, regla DMH)"); ax.grid(alpha=.5, axis="y")
     ax.set_title("Nivel más alto alcanzado cada año por el río Paraguay en Concepción, 1909–2026")
     src(fig, F_DMH + " 2026 (en color) es el año en curso: el nivel aún sube.")

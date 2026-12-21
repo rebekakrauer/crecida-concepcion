@@ -19,6 +19,7 @@ def recientes(code, paginas=3):
 con = pd.read_csv("datos/concepcion_diario.csv", index_col=0, parse_dates=True).nivel_m
 nuevo = recientes("2000086134")
 if len(nuevo) < 10: raise SystemExit("DMH no respondió: se conservan los datos anteriores")
+open("datos/raw/dmh_ultima_fecha.txt", "w").write(str(nuevo.index.max().date()))
 antes = con.index[-1]; con = con.reindex(con.index.union(nuevo.index)); con.loc[nuevo.index] = nuevo
 con.rename("nivel_m").to_csv("datos/concepcion_diario.csv"); print("Concepcion:", antes.date(), "->", con.dropna().index[-1].date(), con.dropna().iloc[-3:].to_dict())
 # estaciones
