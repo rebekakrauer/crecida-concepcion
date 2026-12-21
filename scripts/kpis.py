@@ -11,7 +11,12 @@ def kpis():
     last = n.index[-1]; hoy = n.iloc[-1]; ayer = n.iloc[-2]
     delta = round((hoy - ayer) * 100)
     es_hoy = last.date() == dt.date.today()
-    etiqueta_nivel = ("nivel hoy" if es_hoy else f"nivel al {last.day}-{MES[last.month-1]}") + f" en Concepción (DMH), {'+' if delta>=0 else '−'}{abs(delta)} cm en el día"
+    import json, os
+    FUENTE = "DMH"
+    try:
+        if os.path.exists("datos/fuente_ultimo.json"): FUENTE = json.load(open("datos/fuente_ultimo.json"))["concepcion"]
+    except Exception: pass
+    etiqueta_nivel = ("nivel hoy" if es_hoy else f"nivel al {last.day}-{MES[last.month-1]}") + f" en Concepción ({FUENTE}), {'+' if delta>=0 else '−'}{abs(delta)} cm en el día"
     # ranking del maximo anual (anio en curso vs. anios anteriores)
     mx = n.groupby(n.index.year).max(); y = last.year
     rank = int((mx.drop(y) > mx[y]).sum()) + 1

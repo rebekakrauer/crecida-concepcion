@@ -24,6 +24,7 @@ def paso(nombre, script, intentos=1, espera=180, obligatorio=True):
             raise SystemExit(f"{motivo} No se publicó nada nuevo." + (f" (tras {intentos} intentos)" if intentos > 1 else ""))
 
 paso("Niveles de la DMH", "scripts/actualizar_datos.py", intentos=3, espera=180)
+paso("Datos de la Prefectura Naval (solo dias sin dato de la DMH)", "scripts/aplicar_manual.py", obligatorio=False)
 # Coordenadas y umbrales casi no cambian: si SIAGUAPY no responde se usa la copia anterior (los niveles vienen de la DMH).
 paso("Estaciones y umbrales (SIAGUAPY)", "scripts/siaguapy_estaciones.py", intentos=3, espera=120, obligatorio=False)
 paso("Lluvia (NOAA CPC y ERA5)", "scripts/actualizar_lluvia.py", intentos=3, espera=120, obligatorio=False)
