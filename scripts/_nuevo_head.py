@@ -1,6 +1,7 @@
 HEAD = r'''<!DOCTYPE html>
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Ing. Rebeka Rojas, Ing. Victor Robles">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 18q7.5-9 15 0t15 0t15 0t15 0' fill='none' stroke='%231f78d1' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M4 34q7.5-9 15 0t15 0t15 0t15 0' fill='none' stroke='%231f78d1' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M4 50q7.5-9 15 0t15 0t15 0t15 0' fill='none' stroke='%2373b3ee' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Crecida del río Paraguay en Concepción — análisis al %%FECHA_CORTA%%</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -79,6 +80,7 @@ code{font-size:14px;background:var(--code);border:1px solid var(--line);padding:
 footer{background:var(--cyan);color:#fff;margin-top:20px;padding:26px 20px}
 footer .in{max-width:1560px;margin:0 auto;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;font-size:14.5px;line-height:1.5}
 footer b{text-transform:uppercase;letter-spacing:.12em;font-size:15px;display:block;margin-bottom:4px}
+footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.35);padding-top:14px;text-align:center;font-size:14px;letter-spacing:.02em}
 @media(max-width:700px){table{display:block;overflow-x:auto}}
 @media(max-width:940px){
  .layout{grid-template-columns:minmax(0,1fr)!important;padding-top:68px}
@@ -110,7 +112,7 @@ footer b{text-transform:uppercase;letter-spacing:.12em;font-size:15px;display:bl
 '''
 TAIL = r'''
 </main></div>
-<footer><div class="in"><div><b>Crecida del río Paraguay en Concepción</b>Autores: Ing. Rebeka Rojas e Ing. Victor Robles. Elaboración propia con datos públicos · Cifras al %%FECHA_CORTA%% · No es un informe oficial.</div><div><b>Fuentes</b>DMH-DINAC · MADES/SIAGUAPY · NOAA CPC · ERA5 · SGB/ANA · Sentinel-1 · OpenStreetMap</div></div></footer>
+<footer><div class="in"><div><b>Crecida del río Paraguay en Concepción</b>Autores: Ing. Rebeka Rojas e Ing. Victor Robles. Elaboración propia con datos públicos · Cifras al %%FECHA_CORTA%% · No es un informe oficial.</div><div><b>Fuentes</b>DMH-DINAC · MADES/SIAGUAPY · NOAA CPC · ERA5 · SGB/ANA · Sentinel-1 · OpenStreetMap</div><div class="copy">© 2026 Rebeka Rojas · Victor Robles. Todos los derechos reservados.</div></div></footer>
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll("#toc a"));var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
 var secs=[].slice.call(document.querySelectorAll("#resumen,main h2[id],#mapa"));
