@@ -7,7 +7,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 1.52,
   "fecha": 1797897600000
  },
  {
@@ -18,7 +18,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 7.35,
   "fecha": 1797897600000
  },
  {
@@ -29,7 +29,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 2.64,
   "fecha": 1797897600000
  },
  {
