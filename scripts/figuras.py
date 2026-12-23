@@ -102,7 +102,16 @@ def make(theme):
     m = R[["rio_apa_bella_vista", "rio_aquidaban", "rio_ypane", "rio_negro_chaco", "vallemi", "concepcion"]].mean(axis=1)
     fig, ax = plt.subplots(figsize=(11, 5))
     ax.bar(m.index, m.values, color=P["lluvia"], label="Lluvia diaria promedio de 6 puntos (mm, izquierda)")
-    ax.set_ylabel("Lluvia diaria (mm)"); ax.set_xlabel("Fecha (nov-dic 2026)")
+    # lluvia pronosticada: solo los dias posteriores al ultimo dato observado
+    pr_ = None; pj_ = pathlib.Path("datos/raw/pronostico_lluvia.json")
+    if pj_.exists():
+        pr_ = pd.DataFrame(json.load(open(pj_, encoding="utf8"))["dias"]); pr_["fecha"] = pd.to_datetime(pr_.fecha)
+        pr_ = pr_.dropna(subset=["ens"]); pr_ = pr_[pr_.fecha > m.dropna().index.max()]
+        if pr_.empty: pr_ = None
+    if pr_ is not None:
+        ax.bar(pr_.fecha, pr_.ens, color=P["lluvia"], alpha=.35, hatch="//", edgecolor=P["fg"], lw=.6, label="Lluvia pronosticada, promedio de 6 puntos y 3 modelos (mm, izquierda)")
+        ax.axvline(pr_.fecha.min() - pd.Timedelta(hours=12), color=P["mut"], lw=1, ls=":")
+    ax.set_ylabel("Lluvia diaria (mm)"); ax.set_xlabel("Fecha (2026)" if pr_ is None or pr_.fecha.max().year == 2026 else "Fecha (2026-2027)")
     a2 = ax.twinx()
     for c, col, nm in [("bahia_negra", P["bn"], "Bahía Negra"), ("vallemi", P["va"], "Vallemí"), ("concepcion", P["acc"], "Concepción"), ("asuncion", P["asu"], "Asunción")]:
         a2.plot(D.index, D[c], color=col, lw=2, label=f"Nivel del río en {nm} (m, derecha)")
@@ -117,10 +126,11 @@ def make(theme):
     ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8)
     fin = max(D.index.max(), R.index.max())  # el eje X sigue al ultimo dato disponible (nivel o lluvia)
     fin_eje = max(fin, pd.Timestamp("2026-12-20"))   # el eje llega siempre al 20-dic (marcado) o al ultimo dato si es posterior
+    if pr_ is not None: fin_eje = max(fin_eje, pr_.fecha.max())
     tk = pd.date_range("2026-11-15", fin_eje, freq="5D"); ax.set_xticks(tk); ax.set_xticklabels([t.strftime("%d-%b") for t in tk]); ax.set_xlim(pd.Timestamp("2026-11-14"), fin_eje + pd.Timedelta(days=1.5)); ax.grid(alpha=.5)
     ax.set_title("Variación del nivel del río en 4 estaciones en relación a la lluvia media diaria")
     ult_ll = R.dropna(how="all").index[-1]; ult_ll = f"{ult_ll.day}-" + ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][ult_ll.month - 1]
-    src(fig, f"Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta {ult_ll}, los últimos días son preliminares); niveles, DMH-DINAC Paraguay. Elaboración propia.")
+    src(fig, f"Fuentes: lluvia, ERA5 (Copernicus/ECMWF, vía Open-Meteo; hasta {ult_ll}, los últimos días son preliminares); pronóstico, modelos ECMWF, GFS e ICON vía Open-Meteo (no es un pronóstico oficial de la DMH); niveles, DMH-DINAC Paraguay. Elaboración propia.")
     save(fig, theme, "lluvia_vs_nivel.png")
 
     # 4b) Pronostico de lluvia (modelos numericos) junto con la lluvia reciente
