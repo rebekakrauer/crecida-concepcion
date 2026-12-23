@@ -89,7 +89,7 @@ def make(theme):
     mx = [d[(d.punto == k) & (d.anio < 2026)].mm.max() for k in order]
     v26 = [d[(d.punto == k) & (d.anio == 2026)].mm.iloc[0] for k in order]
     fig, ax = plt.subplots(figsize=(10, 4.8))
-    ax.bar(x - .27, med, .27, label="Lluvia media (mediana 1991-2025)", color=P["med"]); ax.bar(x, mx, .27, label="Lluvia máxima (1991-2025)", color=P["mx"]); ax.bar(x + .27, v26, .27, label="Lluvia actual (2026)", color=P["acc"])
+    ax.bar(x - .27, med, .27, label="Lluvia normal (año típico, 1991-2025)", color=P["med"]); ax.bar(x, mx, .27, label="Récord anterior en esas fechas (1991-2025)", color=P["mx"]); ax.bar(x + .27, v26, .27, label="Lluvia actual (2026)", color=P["acc"])
     ax.set_xticks(x); ax.set_xticklabels([names[k] for k in order], rotation=25, ha="right")
     ax.set_xlabel("Punto de la cuenca media del río Paraguay"); ax.set_ylabel(f"Lluvia acumulada del {VENT} (mm)")
     ax.legend(); ax.grid(alpha=.5, axis="y"); ax.set_title(f"Comparativa de lluvia media, máxima y actual acumulada {VENT.replace(' al ', ' a ')}\nen 8 puntos del Río Paraguay")
