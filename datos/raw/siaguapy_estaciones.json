@@ -40,7 +40,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 6.98,
   "fecha": 1798502400000
  },
  {
@@ -51,7 +51,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 6.64,
   "fecha": 1798502400000
  },
  {
@@ -62,7 +62,7 @@
   "alerta": 5,
   "critico": 5.5,
   "desastre": 6.5,
-  "ultimo": null,
+  "ultimo": 4.95,
   "fecha": 1798502400000
  },
  {
@@ -73,7 +73,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 7.31,
   "fecha": 1798502400000
  },
  {
@@ -84,7 +84,7 @@
   "alerta": 6,
   "critico": 7,
   "desastre": 8,
-  "ultimo": null,
+  "ultimo": 9.4,
   "fecha": 1798502400000
  },
  {
@@ -95,7 +95,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 9.25,
   "fecha": 1798502400000
  },
  {
@@ -106,7 +106,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 8.93,
   "fecha": 1798502400000
  },
  {
@@ -117,7 +117,7 @@
   "alerta": 5.5,
   "critico": 7.5,
   "desastre": 8,
-  "ultimo": null,
+  "ultimo": 9.27,
   "fecha": 1798502400000
  },
  {
@@ -128,7 +128,7 @@
   "alerta": 4.5,
   "critico": 5.5,
   "desastre": 8,
-  "ultimo": null,
+  "ultimo": 9.29,
   "fecha": 1798502400000
  },
  {
@@ -139,7 +139,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 9.5,
   "fecha": 1798502400000
  },
  {
@@ -150,7 +150,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 8.87,
   "fecha": 1798502400000
  },
  {
@@ -161,7 +161,7 @@
   "alerta": 6,
   "critico": 7,
   "desastre": 8,
-  "ultimo": null,
+  "ultimo": 10.68,
   "fecha": 1798502400000
  },
  {
@@ -172,7 +172,7 @@
   "alerta": 8,
   "critico": 9,
   "desastre": 9.5,
-  "ultimo": null,
+  "ultimo": 9.61,
   "fecha": 1798502400000
  },
  {
@@ -183,7 +183,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 6.37,
   "fecha": 1798502400000
  },
  {
@@ -216,7 +216,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 7.23,
   "fecha": 1798502400000
  },
  {
@@ -227,7 +227,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 10,
   "fecha": 1798502400000
  },
  {
@@ -238,7 +238,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 8.9,
   "fecha": 1798502400000
  },
  {
@@ -249,7 +249,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 6.09,
   "fecha": 1798502400000
  },
  {
@@ -260,7 +260,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 7.28,
   "fecha": 1798502400000
  },
  {
@@ -271,7 +271,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 6.08,
   "fecha": 1798502400000
  },
  {
@@ -282,7 +282,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 9.12,
   "fecha": 1798502400000
  },
  {
@@ -293,7 +293,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 9.76,
   "fecha": 1798502400000
  },
  {
@@ -304,7 +304,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 10.22,
   "fecha": 1798502400000
  },
  {
@@ -315,7 +315,7 @@
   "alerta": null,
   "critico": null,
   "desastre": null,
-  "ultimo": null,
+  "ultimo": 3.07,
   "fecha": 1798502400000
  },
  {
